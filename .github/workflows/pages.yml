@@ -6,6 +6,11 @@
 # livro a partir de app/assets/catalogo.json), que não precisa de servidor. Para publicar o
 # app completo, acrescente --dart-define=MODO_COMPLETO=true e defina a variável API_URL
 # (Settings > Secrets and variables > Actions > Variables) com o endereço da API.
+#
+# Opcional: variável GOOGLE_BOOKS_API_KEY com uma chave gratuita do Google Books (Google
+# Cloud > APIs > Books API > Credenciais). Sem ela, o Google Books usa uma cota anônima que
+# costuma esgotar, e capas e livros que só ele conhece deixam de aparecer. A chave fica
+# visível no app: restrinja-a ao domínio do Pages (referenciador HTTP) e à Books API.
 
 name: Pages
 
@@ -42,6 +47,7 @@ jobs:
           flutter build web --release --no-web-resources-cdn \
             --base-href "/${{ github.event.repository.name }}/" \
             --dart-define=API_URL=${{ vars.API_URL }} \
+            --dart-define=GOOGLE_BOOKS_API_KEY=${{ vars.GOOGLE_BOOKS_API_KEY }} \
             --dart-define=URL_APP=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       - name: Rotas da SPA (/obra/..., /ficha/...) no Pages
         run: cp build/web/index.html build/web/404.html

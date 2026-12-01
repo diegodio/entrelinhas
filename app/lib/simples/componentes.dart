@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../nucleo/tema/tema.dart';
 import 'catalogo.dart';
+import 'servico_capas.dart';
 
 /// Tons da capa gerada, escolhidos pelo ISBN (o mesmo livro sempre tem a mesma cor).
 const tonsCapa = [
@@ -102,7 +103,28 @@ class CapaGerada extends StatelessWidget {
             ),
     );
     final l = livro;
-    final fontes = l == null ? const <String>[] : fontesDeCapa(l, grande: grande);
+    if (l == null) return ExcludeSemantics(child: desenhada);
+    final servico = ServicoCapas.instancia;
+    if (l.capaUrl == null || l.capaUrl!.isEmpty) servico.pedir(l.isbn);
+    return ListenableBuilder(
+      listenable: servico,
+      builder: (context, _) => _comFontes(
+        fontesDeCapa(l, grande: grande, encontrada: servico.capa(l.isbn)),
+        desenhada,
+        altura,
+        grande,
+        c,
+      ),
+    );
+  }
+
+  Widget _comFontes(
+    List<String> fontes,
+    Widget desenhada,
+    double altura,
+    bool grande,
+    CoresEntrelinhas c,
+  ) {
     return ExcludeSemantics(
       child: fontes.isEmpty
           ? desenhada
@@ -128,11 +150,12 @@ class CapaGerada extends StatelessWidget {
   }
 }
 
-/// Onde procurar a capa, em ordem: a do catálogo ou da API, depois a da Open Library pelo
-/// ISBN (gratuita, sem chave; `default=false` devolve 404 quando não há capa). A capa
-/// desenhada fica por último.
-List<String> fontesDeCapa(Livro livro, {bool grande = false}) => [
+/// Onde procurar a capa, em ordem: a do catálogo ou da API que trouxe o livro, a que o
+/// [ServicoCapas] encontrou (Google Books, BrasilAPI) e a da Open Library pelo ISBN
+/// (`default=false` devolve 404 quando não há capa). A capa desenhada fica por último.
+List<String> fontesDeCapa(Livro livro, {bool grande = false, String? encontrada}) => [
   if (livro.capaUrl != null && livro.capaUrl!.isNotEmpty) livro.capaUrl!,
+  if (encontrada != null && encontrada != livro.capaUrl) encontrada,
   'https://covers.openlibrary.org/b/isbn/${livro.isbn}-${grande ? 'L' : 'M'}.jpg?default=false',
 ];
 

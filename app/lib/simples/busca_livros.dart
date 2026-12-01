@@ -42,7 +42,7 @@ class FalhaConsulta extends ResultadoBusca {
 
 class BuscaLivros extends ChangeNotifier {
   BuscaLivros(this.catalogo, {List<FonteExterna>? fontes, Dio? dio})
-    : _fontes = fontes ?? _fontesPadrao(dio ?? _dioPadrao());
+    : _fontes = fontes ?? _fontesPadrao(dio ?? dioPadrao());
 
   static const _chave = 'simples.livros_externos';
 
@@ -97,7 +97,7 @@ class BuscaLivros extends ChangeNotifier {
   }
 }
 
-Dio _dioPadrao() => Dio(
+Dio dioPadrao() => Dio(
   BaseOptions(
     connectTimeout: const Duration(seconds: 8),
     receiveTimeout: const Duration(seconds: 8),
@@ -105,18 +105,28 @@ Dio _dioPadrao() => Dio(
   ),
 );
 
+/// Chave opcional do Google Books (gratuita, criada no Google Cloud). Sem ela, as chamadas
+/// dividem uma cota anônima que costuma esgotar ("429 Quota exceeded"). Passada no build
+/// com --dart-define=GOOGLE_BOOKS_API_KEY=... (no Pages, pela variável de mesmo nome).
+const chaveGoogleBooks = String.fromEnvironment('GOOGLE_BOOKS_API_KEY');
+
+String urlGoogleBooks(String isbn, {String chave = chaveGoogleBooks}) =>
+    'https://www.googleapis.com/books/v1/volumes?q=isbn:$isbn'
+    '${chave.isEmpty ? '' : '&key=$chave'}';
+
+String urlBrasilApi(String isbn) => 'https://brasilapi.com.br/api/isbn/v1/$isbn';
+
 List<FonteExterna> _fontesPadrao(Dio dio) => [
-  (isbn) => _pedir(dio, 'https://brasilapi.com.br/api/isbn/v1/$isbn', livroDaBrasilApi),
-  (isbn) =>
-      _pedir(dio, 'https://www.googleapis.com/books/v1/volumes?q=isbn:$isbn', livroDoGoogleBooks),
+  (isbn) => pedirJson(dio, urlBrasilApi(isbn), (j) => livroDaBrasilApi(j, isbn)),
+  (isbn) => pedirJson(dio, urlGoogleBooks(isbn), (j) => livroDoGoogleBooks(j, isbn)),
 ];
 
-Future<Livro?> _pedir(
+/// GET de JSON: null em 404, [SemConexao] em falha de rede, cota (429) ou erro do servidor.
+Future<T?> pedirJson<T>(
   Dio dio,
   String url,
-  Livro? Function(Map<String, dynamic> json, String isbn) converter,
+  T? Function(Map<String, dynamic> json) converter,
 ) async {
-  final isbn = RegExp(r'(\d{13})').firstMatch(url)!.group(1)!;
   final Response<dynamic> r;
   try {
     r = await dio.get<dynamic>(url);
@@ -125,7 +135,7 @@ Future<Livro?> _pedir(
   }
   if (r.statusCode == 404) return null;
   if (r.statusCode != 200 || r.data is! Map<String, dynamic>) throw const SemConexao();
-  return converter(r.data as Map<String, dynamic>, isbn);
+  return converter(r.data as Map<String, dynamic>);
 }
 
 String _texto(Object? v) => v is String ? v.trim() : '';

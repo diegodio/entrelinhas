@@ -6,6 +6,7 @@ import 'package:entrelinhas/simples/catalogo.dart';
 import 'package:entrelinhas/simples/componentes.dart';
 import 'package:entrelinhas/simples/ean13.dart';
 import 'package:entrelinhas/simples/historico.dart';
+import 'package:entrelinhas/simples/servico_capas.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +31,8 @@ Future<Historico> abrirApp(
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final historico = Historico(relogio: () => DateTime(2026, 11, 26, 10, 30));
+  final hoje = DateTime.now();
+  final historico = Historico(relogio: () => DateTime(hoje.year, hoje.month, hoje.day, 10, 30));
   await tester.pumpWidget(
     AppSimples(
       catalogo: catalogo,
@@ -44,7 +46,10 @@ Future<Historico> abrirApp(
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    ServicoCapas.instancia = ServicoCapas(buscadores: const []);
+  });
 
   test('o catálogo do app tem 6 livros com ISBN válido e o Murdoku', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -207,6 +212,108 @@ void main() {
     final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
     final capa = c.buscar('9788543111537')!.capaUrl!;
     expect((await rootBundle.load(capa)).lengthInBytes, greaterThan(10000));
+  });
+
+  group('capas', () {
+    test('procura nas fontes em ordem e guarda no aparelho', () async {
+      final chamadas = <String>[];
+      final s = ServicoCapas(
+        buscadores: [
+          (i) async {
+            chamadas.add('google');
+            return null;
+          },
+          (i) async {
+            chamadas.add('brasil');
+            return 'https://capa/$i.jpg';
+          },
+        ],
+      );
+      var avisos = 0;
+      s.addListener(() => avisos++);
+      s.pedir('9780306406157');
+      s.pedir('9780306406157'); // não repete a busca em andamento
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(s.capa('9780306406157'), 'https://capa/9780306406157.jpg');
+      expect(chamadas, ['google', 'brasil']);
+      expect(avisos, 1);
+      final depois = ServicoCapas(buscadores: [(_) async => throw StateError('não devia')]);
+      depois.pedir('9780306406157');
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(depois.capa('9780306406157'), 'https://capa/9780306406157.jpg');
+    });
+
+    test('falha de todas as fontes não vira "sem capa": tenta de novo depois', () async {
+      var falhar = true;
+      final s = ServicoCapas(
+        buscadores: [
+          (i) async {
+            if (falhar) throw const SemConexao();
+            return 'https://capa.jpg';
+          },
+        ],
+      );
+      s.pedir('1');
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(s.capa('1'), isNull);
+      falhar = false;
+      s.pedir('1');
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(s.capa('1'), 'https://capa.jpg');
+    });
+
+    test('lê a capa das respostas do Google Books e da BrasilAPI', () {
+      expect(
+        capaDoGoogleBooks({
+          'items': [
+            {
+              'volumeInfo': {'title': 'Sem imagem'},
+            },
+            {
+              'volumeInfo': {
+                'imageLinks': {
+                  'smallThumbnail': 'http://books.google.com/p.jpg',
+                  'thumbnail': 'http://books.google.com/books/content?id=X&zoom=1&edge=curl',
+                },
+              },
+            },
+          ],
+        }),
+        'https://books.google.com/books/content?id=X&zoom=1',
+      );
+      expect(capaDoGoogleBooks({'totalItems': 0}), isNull);
+      expect(capaDaBrasilApi({'cover_url': 'http://x/c.jpg'}), 'https://x/c.jpg');
+      expect(capaDaBrasilApi({'cover_url': null}), isNull);
+    });
+
+    test('ordem das fontes: catálogo, encontrada, Open Library', () {
+      const l = Livro(isbn: '9780306406157', titulo: 'T');
+      expect(fontesDeCapa(l, encontrada: 'https://g.jpg'), [
+        'https://g.jpg',
+        'https://covers.openlibrary.org/b/isbn/9780306406157-M.jpg?default=false',
+      ]);
+    });
+
+    test('chave do Google Books vai na URL quando existe', () {
+      expect(
+        urlGoogleBooks('1', chave: ''),
+        'https://www.googleapis.com/books/v1/volumes?q=isbn:1',
+      );
+      expect(urlGoogleBooks('1', chave: 'abc'), endsWith('q=isbn:1&key=abc'));
+    });
+
+    testWidgets('livro do catálogo sem capa pede a capa ao serviço', (tester) async {
+      final servico = ServicoCapas(buscadores: [(i) async => 'https://capa-achada/$i.jpg']);
+      ServicoCapas.instancia = servico;
+      await abrirApp(tester, []);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+      expect(servico.capa('9780306406157'), 'https://capa-achada/9780306406157.jpg');
+    });
   });
 
   test('datas legíveis', () {

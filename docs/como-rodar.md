@@ -55,9 +55,16 @@ livro. Não precisa de servidor.
   (`brasilapi.com.br/api/isbn/v1/{isbn}`) e depois no **Google Books**
   (`googleapis.com/books/v1/volumes?q=isbn:{isbn}`). As duas são gratuitas, sem chave, e
   aceitam chamadas do navegador. O que vem delas fica guardado no aparelho.
-- **Capas**, nesta ordem: a do catálogo (`capa`, imagem em `app/assets/capas/` ou endereço), a
-  da API, a da **Open Library** pelo ISBN (`covers.openlibrary.org`, gratuita) e, por fim,
-  uma capa desenhada com o título.
+- **Capas**, nesta ordem: a do catálogo (`capa`, imagem em `app/assets/capas/` ou endereço),
+  a da API que trouxe o livro, a que o app procura para qualquer ISBN no Google Books e na
+  BrasilAPI (guardada no aparelho), a da **Open Library** pelo ISBN e, por fim, uma capa
+  desenhada com o título.
+- **Chave do Google Books (recomendada):** sem chave, o Google Books usa uma cota anônima que
+  costuma esgotar (resposta 429), e capas e livros que só ele conhece deixam de aparecer.
+  Crie uma chave gratuita (Google Cloud → APIs e serviços → ative "Books API" →
+  Credenciais → Criar chave de API), restrinja-a ao site do Pages e à Books API, e salve-a
+  como variável `GOOGLE_BOOKS_API_KEY` em Settings → Secrets and variables → Actions →
+  Variables. O próximo deploy já a usa (`--dart-define=GOOGLE_BOOKS_API_KEY=...`).
 - **Resultado:** página do livro com capa,
   título, autor, sinopse e dados; "Livro não encontrado" quando ninguém conhece o ISBN;
   "Sem conexão" com "Tentar de novo" quando as APIs não respondem.

@@ -2293,6 +2293,12 @@ abstract class Textos {
   /// In pt, this message translates to:
   /// **'Lemos o ISBN {isbn}, mas ele não está no catálogo nem nas bases de livros consultadas (BrasilAPI e Google Books).'**
   String simplesNaoEncontradoTexto(String isbn);
+
+  /// No description provided for @simplesVersao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrelinhas · versão {versao}'**
+  String simplesVersao(String versao);
 }
 
 class _TextosDelegate extends LocalizationsDelegate<Textos> {

@@ -335,6 +335,16 @@ void main() {
     expect(find.text('1 resultado'), findsOneWidget);
   });
 
+  testWidgets('mostra a versão no fim do Início', (tester) async {
+    await abrirApp(tester, []);
+    await tester.scrollUntilVisible(
+      find.textContaining('versão'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Entrelinhas · versão 0.0.0-dev'), findsOneWidget);
+  });
+
   testWidgets('escanear abre a página do livro e entra no histórico', (tester) async {
     final historico = await abrirApp(tester, ['9780306406157']);
     await tester.tap(find.byTooltip('Escanear'));

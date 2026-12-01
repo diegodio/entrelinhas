@@ -45,6 +45,8 @@ jobs:
       - name: Build web
         run: |
           flutter build web --release --no-web-resources-cdn \
+            --build-name=0.0.${{ github.run_number }} --build-number=${{ github.run_number }} \
+            --dart-define=VERSAO_APP=0.0.${{ github.run_number }} \
             --base-href "/${{ github.event.repository.name }}/" \
             --dart-define=API_URL=${{ vars.API_URL }} \
             --dart-define=GOOGLE_BOOKS_API_KEY=${{ vars.GOOGLE_BOOKS_API_KEY }} \

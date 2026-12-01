@@ -411,5 +411,7 @@
   "simplesSinopse": "Sinopse",
   "simplesCampoAno": "Ano",
   "simplesNaoEncontradoTexto": "Lemos o ISBN {isbn}, mas ele não está no catálogo nem nas bases de livros consultadas (BrasilAPI e Google Books).",
-  "@simplesNaoEncontradoTexto": {"placeholders": {"isbn": {"type": "String"}}}
+  "@simplesNaoEncontradoTexto": {"placeholders": {"isbn": {"type": "String"}}},
+  "simplesVersao": "Entrelinhas · versão {versao}",
+  "@simplesVersao": {"placeholders": {"versao": {"type": "String"}}}
 }

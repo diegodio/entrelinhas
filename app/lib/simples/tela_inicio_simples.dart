@@ -8,6 +8,7 @@ import '../nucleo/tema/tema.dart';
 import 'busca_livros.dart';
 import 'componentes.dart';
 import 'historico.dart';
+import 'versao.dart';
 
 class TelaInicioSimples extends StatefulWidget {
   const TelaInicioSimples({
@@ -138,6 +139,12 @@ class _TelaInicioSimplesState extends State<TelaInicioSimples> {
               apoio: [l.autor, l.editora].where((s) => s.isNotEmpty).join(' · '),
               aoTocar: () => widget.aoAbrir(l.isbn),
             ),
+          const SizedBox(height: Espaco.l),
+          Text(
+            t.simplesVersao(versaoApp),
+            textAlign: TextAlign.center,
+            style: e.legenda.copyWith(color: c.tintaFraca),
+          ),
         ],
       ),
     );

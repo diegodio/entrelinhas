@@ -1195,4 +1195,9 @@ class TextosPt extends Textos {
   String simplesNaoEncontradoTexto(String isbn) {
     return 'Lemos o ISBN $isbn, mas ele não está no catálogo nem nas bases de livros consultadas (BrasilAPI e Google Books).';
   }
+
+  @override
+  String simplesVersao(String versao) {
+    return 'Entrelinhas · versão $versao';
+  }
 }

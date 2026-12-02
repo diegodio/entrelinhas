@@ -59,6 +59,9 @@ void main() {
       expect(digitoVerificadorOk(l.isbn), isTrue, reason: l.isbn);
       expect(l.isbn, startsWith('978'));
       expect(l.titulo, isNotEmpty);
+      // Todo livro do catálogo tem capa, e o arquivo existe no app.
+      expect(l.capaUrl, 'assets/capas/${l.isbn}.jpg');
+      expect((await rootBundle.load(l.capaUrl!)).lengthInBytes, greaterThan(10000));
     }
     expect(c.buscar('978-85-431-1153-7')?.titulo, startsWith('Murdoku'));
     expect(c.buscar('9788543111537')?.editora, 'Sextante');

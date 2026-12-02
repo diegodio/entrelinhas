@@ -1,11 +1,11 @@
 {
-  "observacao": "Catálogo do modo simples. O ISBN do Murdoku foi conferido numa foto do verso do livro; os outros 5 vieram de memória e NÃO foram conferidos: confira no verso dos livros e corrija aqui. Campos: isbn (13 dígitos, sem traços), titulo, autor, editora (opcional) e capa (opcional: caminho em assets/capas/ ou endereço de imagem; sem capa, o app procura na Open Library pelo ISBN).",
+  "observacao": "Catálogo do modo simples. ISBNs conferidos na internet em 02/12/2026 (Estante Virtual, Buscapé) e o do Murdoku também na foto do verso. Capas baixadas de Estante Virtual, Buscapé, Google Books e Open Library, em app/assets/capas/<isbn>.jpg. Campos: isbn (13 dígitos, sem traços), titulo, autor, editora (opcional) e capa (opcional: caminho em assets/capas/ ou endereço de imagem; sem capa, o app procura na internet pelo ISBN).",
   "livros": [
-    {"isbn": "9788595081512", "titulo": "O Pequeno Príncipe", "autor": "Antoine de Saint-Exupéry", "editora": "HarperCollins Brasil"},
-    {"isbn": "9788532530783", "titulo": "Harry Potter e a Pedra Filosofal", "autor": "J.K. Rowling", "editora": "Rocco"},
-    {"isbn": "9788580572438", "titulo": "Extraordinário", "autor": "R. J. Palacio", "editora": "Intrínseca"},
-    {"isbn": "9788576831303", "titulo": "Diário de um Banana 1", "autor": "Jeff Kinney", "editora": "V&R Editoras"},
-    {"isbn": "9788506051009", "titulo": "O Menino Maluquinho", "autor": "Ziraldo", "editora": "Melhoramentos"},
+    {"isbn": "9788595081512", "titulo": "O Pequeno Príncipe", "autor": "Antoine de Saint-Exupéry", "editora": "HarperCollins Brasil", "capa": "assets/capas/9788595081512.jpg"},
+    {"isbn": "9788532530783", "titulo": "Harry Potter e a Pedra Filosofal", "autor": "J.K. Rowling", "editora": "Rocco", "capa": "assets/capas/9788532530783.jpg"},
+    {"isbn": "9788580573015", "titulo": "Extraordinário", "autor": "R. J. Palacio", "editora": "Intrínseca", "capa": "assets/capas/9788580573015.jpg"},
+    {"isbn": "9788576831303", "titulo": "Diário de um Banana 1", "autor": "Jeff Kinney", "editora": "V&R Editoras", "capa": "assets/capas/9788576831303.jpg"},
+    {"isbn": "9788506055106", "titulo": "O Menino Maluquinho", "autor": "Ziraldo", "editora": "Melhoramentos", "capa": "assets/capas/9788506055106.jpg"},
     {"isbn": "9788543111537", "titulo": "Murdoku: 80 mistérios para resolver usando a lógica", "autor": "Manuel Garand", "editora": "Sextante", "capa": "assets/capas/9788543111537.jpg"}
   ]
 }

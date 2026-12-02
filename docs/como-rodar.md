@@ -44,9 +44,8 @@ O app abre direto no leitor: aponte a câmera para o código de barras e ele mos
 livro. Não precisa de servidor.
 
 - **Catálogo:** `app/assets/catalogo.json`, com 6 livros (ISBN de 13 dígitos sem traços,
-  título e autor). **O ISBN do Murdoku foi conferido numa foto; os outros 5 vieram de memória e não foram conferidos**, porque a rede
-  deste ambiente bloqueou os sites de ISBN. Confira no verso dos seus livros e corrija o
-  arquivo; dá para trocar por quaisquer livros.
+  título, autor, editora e capa em `app/assets/capas/<isbn>.jpg`). ISBNs conferidos na
+  internet em 02/12/2026; dá para trocar por quaisquer livros.
 - **Leitura:**
   - celular: ML Kit, ao vivo;
   - web: uma foto da prévia a cada ~0,9 s, lida em Dart (`app/lib/simples/ean13.dart`);

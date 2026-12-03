@@ -2299,6 +2299,30 @@ abstract class Textos {
   /// In pt, this message translates to:
   /// **'Entrelinhas · versão {versao}'**
   String simplesVersao(String versao);
+
+  /// No description provided for @simplesCampoCategoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get simplesCampoCategoria;
+
+  /// No description provided for @simplesRankingTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre os mais vendidos do mês'**
+  String get simplesRankingTitulo;
+
+  /// No description provided for @simplesRankingFonte.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ranking PublishNews'**
+  String get simplesRankingFonte;
+
+  /// No description provided for @simplesExemplares.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} exemplares'**
+  String simplesExemplares(String n);
 }
 
 class _TextosDelegate extends LocalizationsDelegate<Textos> {

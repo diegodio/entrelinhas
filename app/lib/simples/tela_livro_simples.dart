@@ -148,6 +148,10 @@ class _Conteudo extends StatelessWidget {
                   label: Text(t.botaoTentarDeNovo),
                 ),
               ],
+              if (l != null && l.posicaoRanking != null) ...[
+                const SizedBox(height: Espaco.l),
+                _Ranking(livro: l),
+              ],
               if (l != null && l.sinopse.isNotEmpty) ...[
                 TituloSecao(t.simplesSinopse),
                 Text(l.sinopse, style: e.corpo),
@@ -159,6 +163,7 @@ class _Conteudo extends StatelessWidget {
                   if (l != null && l.autor.isNotEmpty) (t.simplesCampoAutor, l.autor),
                   if (l != null && l.editora.isNotEmpty) (t.simplesCampoEditora, l.editora),
                   if (l != null && l.ano.isNotEmpty) (t.simplesCampoAno, l.ano),
+                  if (l != null && l.categoria.isNotEmpty) (t.simplesCampoCategoria, l.categoria),
                   (t.simplesCampoIsbn, isbn),
                 ],
               ),
@@ -169,6 +174,62 @@ class _Conteudo extends StatelessWidget {
     );
   }
 }
+
+/// Destaque do ranking: "Nº 3 entre os mais vendidos do mês" e os exemplares vendidos.
+class _Ranking extends StatelessWidget {
+  const _Ranking({required this.livro});
+  final Livro livro;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Textos.of(context);
+    final c = context.cores;
+    final e = context.estilos;
+    final vendidos = livro.vendidosRanking;
+    return Container(
+      padding: const EdgeInsets.all(Espaco.m),
+      decoration: BoxDecoration(
+        color: c.superficie,
+        border: Border.all(color: c.pauta),
+        borderRadius: BorderRadius.circular(Raio.cartao),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: c.marca, shape: BoxShape.circle),
+            child: Text(
+              '${livro.posicaoRanking}º',
+              style: e.destaque.copyWith(color: c.sobreMarca),
+            ),
+          ),
+          const SizedBox(width: Espaco.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.simplesRankingTitulo, style: e.destaque),
+                Text(
+                  [
+                    if (vendidos != null) t.simplesExemplares(formatarMilhar(vendidos)),
+                    t.simplesRankingFonte,
+                  ].join(' · '),
+                  style: e.apoio,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 16939 -> "16.939".
+String formatarMilhar(int n) =>
+    n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
 
 class _Etiqueta extends StatelessWidget {
   const _Etiqueta({required this.texto, required this.cor});

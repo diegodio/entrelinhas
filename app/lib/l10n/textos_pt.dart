@@ -1200,4 +1200,18 @@ class TextosPt extends Textos {
   String simplesVersao(String versao) {
     return 'Entrelinhas · versão $versao';
   }
+
+  @override
+  String get simplesCampoCategoria => 'Categoria';
+
+  @override
+  String get simplesRankingTitulo => 'Entre os mais vendidos do mês';
+
+  @override
+  String get simplesRankingFonte => 'Ranking PublishNews';
+
+  @override
+  String simplesExemplares(String n) {
+    return '$n exemplares';
+  }
 }

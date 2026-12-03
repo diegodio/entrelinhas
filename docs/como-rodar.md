@@ -43,9 +43,11 @@ TEST_DATABASE_URL="postgresql+psycopg://postgres@localhost/entrelinhas_teste" .v
 O app abre direto no leitor: aponte a câmera para o código de barras e ele mostra o nome do
 livro. Não precisa de servidor.
 
-- **Catálogo:** `app/assets/catalogo.json`, com 6 livros (ISBN de 13 dígitos sem traços,
-  título, autor, editora e capa em `app/assets/capas/<isbn>.jpg`). ISBNs conferidos na
-  internet em 02/12/2026; dá para trocar por quaisquer livros.
+- **Catálogo:** `app/assets/catalogo.json`, com 36 livros: os 31 primeiros do ranking mensal
+  de mais vendidos do PublishNews (categoria geral, dezembro de 2026) e outros 5. Cada livro
+  tem ISBN, título, autor, editora e, quando houver, ano, categoria, posição e exemplares no
+  ranking, sinopse e capa em `app/assets/capas/<isbn>.jpg`. ISBN, sinopse e capa vieram da
+  Estante Virtual e da BrasilAPI; dá para trocar por quaisquer livros.
 - **Leitura:**
   - celular: ML Kit, ao vivo;
   - web: uma foto da prévia a cada ~0,9 s, lida em Dart (`app/lib/simples/ean13.dart`);

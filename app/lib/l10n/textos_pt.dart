@@ -1214,4 +1214,34 @@ class TextosPt extends Textos {
   String simplesExemplares(String n) {
     return '$n exemplares';
   }
+
+  @override
+  String get simplesOrientacao => 'Orientação de Leitura';
+
+  @override
+  String simplesSeloFaixa(String faixa) {
+    return 'Faixa recomendada: $faixa';
+  }
+
+  @override
+  String get simplesConteudoSensivel => 'Conteúdo sensível';
+
+  @override
+  String get simplesAlertas => 'Alertas de conteúdo';
+
+  @override
+  String get simplesPerfilLeitura => 'Perfil de leitura';
+
+  @override
+  String simplesRepertorio(String itens) {
+    return 'Ajuda conhecer: $itens';
+  }
+
+  @override
+  String get simplesValorFormativo => 'Valor formativo';
+
+  @override
+  String simplesProcedencia(String fonte, String pct, String versao) {
+    return '$fonte · confiança $pct% · Rubrica Entrelinhas v$versao';
+  }
 }

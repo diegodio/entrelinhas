@@ -20,6 +20,7 @@ class Livro {
     this.categoria = '',
     this.posicaoRanking,
     this.vendidosRanking,
+    this.fichaUrl,
   });
 
   final String isbn;
@@ -37,6 +38,9 @@ class Livro {
   /// Posição e exemplares vendidos no ranking mensal do PublishNews, quando houver.
   final int? posicaoRanking;
   final int? vendidosRanking;
+
+  /// Ficha de Orientação de Leitura (`assets/fichas/<isbn>.json`), quando o livro já foi analisado.
+  final String? fichaUrl;
 
   Map<String, dynamic> toJson() => {
     'isbn': isbn,
@@ -79,6 +83,7 @@ class Catalogo {
           categoria: l['categoria'] as String? ?? '',
           posicaoRanking: l['posicao'] as int?,
           vendidosRanking: l['vendidos'] as int?,
+          fichaUrl: l['ficha'] as String?,
         ),
     ]);
   }

@@ -8,6 +8,7 @@ import '../nucleo/tema/tema.dart';
 import 'busca_livros.dart';
 import 'catalogo.dart';
 import 'componentes.dart';
+import 'ficha_simples.dart';
 
 class TelaLivroSimples extends StatefulWidget {
   const TelaLivroSimples({
@@ -152,6 +153,12 @@ class _Conteudo extends StatelessWidget {
                 const SizedBox(height: Espaco.l),
                 _Ranking(livro: l),
               ],
+              if (l != null && l.fichaUrl != null)
+                FutureBuilder<FichaSimples>(
+                  future: FichaSimples.carregar(l.fichaUrl!),
+                  builder: (context, s) =>
+                      s.hasData ? SecaoOrientacao(ficha: s.data!) : const SizedBox.shrink(),
+                ),
               if (l != null && l.sinopse.isNotEmpty) ...[
                 TituloSecao(t.simplesSinopse),
                 Text(l.sinopse, style: e.corpo),

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:entrelinhas/simples/app_simples.dart';
@@ -5,6 +6,7 @@ import 'package:entrelinhas/simples/busca_livros.dart';
 import 'package:entrelinhas/simples/catalogo.dart';
 import 'package:entrelinhas/simples/componentes.dart';
 import 'package:entrelinhas/simples/ean13.dart';
+import 'package:entrelinhas/simples/ficha_simples.dart';
 import 'package:entrelinhas/simples/historico.dart';
 import 'package:entrelinhas/simples/servico_capas.dart';
 import 'package:entrelinhas/simples/tela_livro_simples.dart';
@@ -399,6 +401,57 @@ void main() {
     expect(find.textContaining('16.939 exemplares'), findsOneWidget);
     expect(find.text('Ficção'), findsOneWidget);
     expect(find.text('Uma sinopse.'), findsOneWidget);
+  });
+
+  test('ficha de A cabeça do santo: faixa calculada, eixos e sem termo proibido', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
+    final livro = c.buscar('9788535923698')!;
+    expect(livro.fichaUrl, 'assets/fichas/9788535923698.json');
+    final bruto = await rootBundle.loadString(livro.fichaUrl!);
+    expect(bruto.toLowerCase(), isNot(contains('classificação indicativa')));
+    final f = FichaSimples.fromJson(jsonDecode(bruto) as Map<String, dynamic>);
+    expect(f.eixos.map((e) => e.id), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6']);
+    // Faixa recalculada aqui pela regra da seção 5 (máximo por eixo + agravante).
+    const tabela = {
+      'A1': ['Livre', '10+', '12+', '14+', '16+'],
+      'A2': ['Livre', '10+', '12+', '16+', '18+'],
+      'A3': ['Livre', '10+', '12+', '14+', '16+'],
+      'A4': ['Livre', '10+', '12+', '14+', '16+'],
+      'A5': ['Livre', '12+', '14+', '16+', '18+'],
+      'A6': ['Livre', '10+', '14+', '16+', '18+'],
+    };
+    const degraus = ['Livre', '10+', '12+', '14+', '16+', '18+'];
+    final faixas = [for (final e in f.eixos) degraus.indexOf(tabela[e.id]![e.nivel])];
+    var base = faixas.reduce(max);
+    if (faixas.where((i) => i >= 4).length >= 2) base = min(base + 1, 5);
+    expect(f.faixa, degraus[base]);
+    expect(f.confianca, lessThan(1));
+  });
+
+  testWidgets('página mostra a Orientação de Leitura quando o livro tem ficha', (tester) async {
+    // Leitura de assets é E/S real: fora do relógio simulado do teste.
+    final c = (await tester.runAsync(
+      () async => Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json')),
+    ))!;
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      AppSimples(catalogo: c, historico: Historico(), abrirLeitor: (_) async => '9788535923698'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Escanear'));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump();
+    await tester.scrollUntilVisible(
+      find.text('Orientação de Leitura'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('14+'), findsWidgets);
+    expect(find.textContaining('mediação de adulto'), findsOneWidget);
   });
 
   test('formata milhar', () {

@@ -418,5 +418,16 @@
   "simplesRankingTitulo": "Entre os mais vendidos do mês",
   "simplesRankingFonte": "Ranking PublishNews",
   "simplesExemplares": "{n} exemplares",
-  "@simplesExemplares": {"placeholders": {"n": {"type": "String"}}}
+  "@simplesExemplares": {"placeholders": {"n": {"type": "String"}}},
+  "simplesOrientacao": "Orientação de Leitura",
+  "simplesSeloFaixa": "Faixa recomendada: {faixa}",
+  "@simplesSeloFaixa": {"placeholders": {"faixa": {"type": "String"}}},
+  "simplesConteudoSensivel": "Conteúdo sensível",
+  "simplesAlertas": "Alertas de conteúdo",
+  "simplesPerfilLeitura": "Perfil de leitura",
+  "simplesRepertorio": "Ajuda conhecer: {itens}",
+  "@simplesRepertorio": {"placeholders": {"itens": {"type": "String"}}},
+  "simplesValorFormativo": "Valor formativo",
+  "simplesProcedencia": "{fonte} · confiança {pct}% · Rubrica Entrelinhas v{versao}",
+  "@simplesProcedencia": {"placeholders": {"fonte": {"type": "String"}, "pct": {"type": "String"}, "versao": {"type": "String"}}}
 }

@@ -1,0 +1,262 @@
+{
+ "isbn": "9788535923698",
+ "rubrica_versao": "1.0",
+ "faixa": "14+",
+ "recomendacao": "com_mediacao",
+ "recomendacao_texto": "Recomendada com mediação de adulto a partir de 14 anos.",
+ "eixo_determinante": "A4",
+ "agravante_acumulo_aplicado": false,
+ "eixos": [
+  {
+   "id": "A1",
+   "nome": "Violência física",
+   "nivel": 2,
+   "rotulo_nivel": "Moderado",
+   "faixa": "12+",
+   "justificativa": "Há agressões em cena descritas sem detalhe gráfico: um homem é estrangulado com uma corda e socado até desmaiar, e outro é morto com um tiro enquanto dorme, em poucas linhas. Entre 2 e 3; optei por 2 porque não há descrição de sangue nem do ferimento além da asfixia."
+  },
+  {
+   "id": "A2",
+   "nome": "Sexo e intimidade",
+   "nivel": 1,
+   "rotulo_nivel": "Leve",
+   "faixa": "10+",
+   "justificativa": "Relações sexuais entre adultos são referidas por elipse (gravidez fora do casamento, noites do casal mencionadas de passagem), sem cena."
+  },
+  {
+   "id": "A3",
+   "nome": "Linguagem ofensiva",
+   "nivel": 2,
+   "rotulo_nivel": "Moderado",
+   "faixa": "12+",
+   "justificativa": "Xingamentos e palavrões recorrentes em falas (\"desgraçado\", \"diabo\", um \"merda\"), sem termos discriminatórios."
+  },
+  {
+   "id": "A4",
+   "nome": "Substâncias",
+   "nivel": 3,
+   "rotulo_nivel": "Intenso",
+   "faixa": "14+",
+   "justificativa": "Um personagem passa a noite bebendo cachaça e, ainda embriagado na manhã seguinte, dá a ordem que causa o erro na montagem da estátua, origem da ruína da cidade; o abuso de álcool tem consequência grave mostrada."
+  },
+  {
+   "id": "A5",
+   "nome": "Risco à integridade",
+   "nivel": 1,
+   "rotulo_nivel": "Leve",
+   "faixa": "12+",
+   "justificativa": "O suicídio de um personagem é mencionado como boato do passado, sem cena nem detalhe."
+  },
+  {
+   "id": "A6",
+   "nome": "Abuso, trauma e opressão",
+   "nivel": 2,
+   "rotulo_nivel": "Moderado",
+   "faixa": "14+",
+   "justificativa": "Situações de abuso aparecem em cena sem detalhamento: uma mulher aponta um revólver para uma criança de cinco anos e a abandona na estrada; o protagonista é mantido preso numa cela sem água nem comida por ordem de um político; um adolescente de 13 anos é flagrado com revistas pornográficas, em referência breve e sem descrição."
+  }
+ ],
+ "alertas": [
+  {
+   "id": "luto",
+   "rotulo": "Luto"
+  },
+  {
+   "id": "arma_de_fogo",
+   "rotulo": "Arma de fogo"
+  },
+  {
+   "id": "acidente_grave",
+   "rotulo": "Acidente grave"
+  },
+  {
+   "id": "suicidio",
+   "rotulo": "Suicídio"
+  },
+  {
+   "id": "sequestro_ou_carcere",
+   "rotulo": "Sequestro ou cárcere"
+  },
+  {
+   "id": "gravidez_indesejada",
+   "rotulo": "Gravidez indesejada"
+  },
+  {
+   "id": "conteudo_religioso_sensivel",
+   "rotulo": "Conteúdo religioso sensível"
+  }
+ ],
+ "perfil_leitura": {
+  "vocabulario": 3,
+  "estrutura_narrativa": 3,
+  "densidade_tematica": 3,
+  "extensao": 2,
+  "nivel": 3,
+  "rotulo": "Intermediário",
+  "exigencia_repertorio": [
+   "Religiosidade popular do sertão do Ceará (romarias, santo Antônio casamenteiro)",
+   "Realismo mágico latino-americano"
+  ]
+ },
+ "valor_formativo": {
+  "nivel": "Alto",
+  "marcadores": [
+   "Repertório cultural",
+   "Qualidade estética",
+   "Empatia"
+  ],
+  "justificativa": "Retrata a religiosidade popular e a vida no sertão cearense com recursos do realismo mágico e acompanha o luto e a busca de origem do protagonista."
+ },
+ "evidencias": [
+  {
+   "eixo": "A4",
+   "parafrase": "Após uma comemoração com muita cachaça, o responsável pela obra ainda está bêbado na manhã seguinte e manda montar a cabeça do santo no chão, o erro que leva à desgraça da cidade.",
+   "trecho_literal": null,
+   "capitulo": 20,
+   "titulo_capitulo": "Cachaça",
+   "pagina": null,
+   "posicao_relativa": 0.66,
+   "por_que_selecionado": "É a passagem em que o consumo abusivo tem consequência grave mostrada, o que define o nível 3."
+  },
+  {
+   "eixo": "A6",
+   "parafrase": "Depois de matar o marido, uma mulher leva a enteada de cinco anos para a estrada à noite, aponta-lhe o revólver, desiste de atirar e a abandona sozinha.",
+   "trecho_literal": null,
+   "capitulo": 23,
+   "titulo_capitulo": "Cabo Verde",
+   "pagina": null,
+   "posicao_relativa": 0.76,
+   "por_que_selecionado": "É a situação de abuso infantil mais intensa da obra; acontece em cena, sem detalhamento além do gesto."
+  },
+  {
+   "eixo": "A1",
+   "parafrase": "Um homem encapuzado invade o abrigo do protagonista de madrugada, aperta uma corda em seu pescoço, dá dois socos e o deixa desacordado, com a ameaça de voltar para matá-lo.",
+   "trecho_literal": null,
+   "capitulo": 19,
+   "titulo_capitulo": "Capuz",
+   "pagina": null,
+   "posicao_relativa": 0.63,
+   "por_que_selecionado": "É a agressão física mais detalhada da obra; descreve a asfixia, mas não ferimentos nem sangue."
+  },
+  {
+   "eixo": "A3",
+   "parafrase": "Ao longo do livro, personagens xingam e praguejam em momentos de raiva, como na cena em que o protagonista amaldiçoa a estátua do santo.",
+   "trecho_literal": null,
+   "capitulo": 27,
+   "titulo_capitulo": "Corpo",
+   "pagina": null,
+   "posicao_relativa": 0.89,
+   "por_que_selecionado": "Mostra a linguagem mais forte da obra, que se repete em outros capítulos sem termos discriminatórios."
+  }
+ ],
+ "fonte_da_analise": "amostragem",
+ "fonte_texto": "Análise por amostragem de trechos",
+ "confianca": 0.65,
+ "cobertura_texto": 0.4,
+ "observacoes": "Amostragem ampla: leitura integral de cerca de 35% do texto (os capítulos com as passagens decisivas: Cachorro, Cabeça, Capuz, Cachaça, Cabo Verde, Cativeiro, Cadeia, Corpo e trechos de outros) e varredura do texto inteiro por termos ligados a cada eixo. Nenhum trecho literal foi reproduzido. Extensão calculada por estimativa de 176 páginas (cerca de 34 mil palavras).",
+ "analise_original": {
+  "rubrica_versao": "1.0",
+  "camada_a": {
+   "A1": {
+    "nivel": 2,
+    "justificativa": "Há agressões em cena descritas sem detalhe gráfico: um homem é estrangulado com uma corda e socado até desmaiar, e outro é morto com um tiro enquanto dorme, em poucas linhas. Entre 2 e 3; optei por 2 porque não há descrição de sangue nem do ferimento além da asfixia."
+   },
+   "A2": {
+    "nivel": 1,
+    "justificativa": "Relações sexuais entre adultos são referidas por elipse (gravidez fora do casamento, noites do casal mencionadas de passagem), sem cena."
+   },
+   "A3": {
+    "nivel": 2,
+    "justificativa": "Xingamentos e palavrões recorrentes em falas (\"desgraçado\", \"diabo\", um \"merda\"), sem termos discriminatórios."
+   },
+   "A4": {
+    "nivel": 3,
+    "justificativa": "Um personagem passa a noite bebendo cachaça e, ainda embriagado na manhã seguinte, dá a ordem que causa o erro na montagem da estátua, origem da ruína da cidade; o abuso de álcool tem consequência grave mostrada."
+   },
+   "A5": {
+    "nivel": 1,
+    "justificativa": "O suicídio de um personagem é mencionado como boato do passado, sem cena nem detalhe."
+   },
+   "A6": {
+    "nivel": 2,
+    "justificativa": "Situações de abuso aparecem em cena sem detalhamento: uma mulher aponta um revólver para uma criança de cinco anos e a abandona na estrada; o protagonista é mantido preso numa cela sem água nem comida por ordem de um político; um adolescente de 13 anos é flagrado com revistas pornográficas, em referência breve e sem descrição."
+   }
+  },
+  "evidencias": [
+   {
+    "eixo": "A4",
+    "parafrase": "Após uma comemoração com muita cachaça, o responsável pela obra ainda está bêbado na manhã seguinte e manda montar a cabeça do santo no chão, o erro que leva à desgraça da cidade.",
+    "trecho_literal": null,
+    "capitulo": 20,
+    "titulo_capitulo": "Cachaça",
+    "pagina": null,
+    "posicao_relativa": 0.66,
+    "por_que_selecionado": "É a passagem em que o consumo abusivo tem consequência grave mostrada, o que define o nível 3."
+   },
+   {
+    "eixo": "A6",
+    "parafrase": "Depois de matar o marido, uma mulher leva a enteada de cinco anos para a estrada à noite, aponta-lhe o revólver, desiste de atirar e a abandona sozinha.",
+    "trecho_literal": null,
+    "capitulo": 23,
+    "titulo_capitulo": "Cabo Verde",
+    "pagina": null,
+    "posicao_relativa": 0.76,
+    "por_que_selecionado": "É a situação de abuso infantil mais intensa da obra; acontece em cena, sem detalhamento além do gesto."
+   },
+   {
+    "eixo": "A1",
+    "parafrase": "Um homem encapuzado invade o abrigo do protagonista de madrugada, aperta uma corda em seu pescoço, dá dois socos e o deixa desacordado, com a ameaça de voltar para matá-lo.",
+    "trecho_literal": null,
+    "capitulo": 19,
+    "titulo_capitulo": "Capuz",
+    "pagina": null,
+    "posicao_relativa": 0.63,
+    "por_que_selecionado": "É a agressão física mais detalhada da obra; descreve a asfixia, mas não ferimentos nem sangue."
+   },
+   {
+    "eixo": "A3",
+    "parafrase": "Ao longo do livro, personagens xingam e praguejam em momentos de raiva, como na cena em que o protagonista amaldiçoa a estátua do santo.",
+    "trecho_literal": null,
+    "capitulo": 27,
+    "titulo_capitulo": "Corpo",
+    "pagina": null,
+    "posicao_relativa": 0.89,
+    "por_que_selecionado": "Mostra a linguagem mais forte da obra, que se repete em outros capítulos sem termos discriminatórios."
+   }
+  ],
+  "camada_b": {
+   "flags": [
+    "luto",
+    "arma_de_fogo",
+    "acidente_grave",
+    "suicidio",
+    "sequestro_ou_carcere",
+    "gravidez_indesejada",
+    "conteudo_religioso_sensivel"
+   ],
+   "justificativas": {}
+  },
+  "camada_c": {
+   "vocabulario": 3,
+   "estrutura_narrativa": 3,
+   "densidade_tematica": 3,
+   "exigencia_repertorio": [
+    "Religiosidade popular do sertão do Ceará (romarias, santo Antônio casamenteiro)",
+    "Realismo mágico latino-americano"
+   ],
+   "valor_formativo": {
+    "nivel": "Alto",
+    "marcadores": [
+     "repertorio_cultural",
+     "qualidade_estetica",
+     "empatia"
+    ],
+    "justificativa": "Retrata a religiosidade popular e a vida no sertão cearense com recursos do realismo mágico e acompanha o luto e a busca de origem do protagonista."
+   }
+  },
+  "fonte_da_analise": "amostragem",
+  "confianca": 0.65,
+  "cobertura_texto": 0.4,
+  "observacoes": "Amostragem ampla: leitura integral de cerca de 35% do texto (os capítulos com as passagens decisivas: Cachorro, Cabeça, Capuz, Cachaça, Cabo Verde, Cativeiro, Cadeia, Corpo e trechos de outros) e varredura do texto inteiro por termos ligados a cada eixo. Nenhum trecho literal foi reproduzido. Extensão calculada por estimativa de 176 páginas (cerca de 34 mil palavras)."
+ }
+}

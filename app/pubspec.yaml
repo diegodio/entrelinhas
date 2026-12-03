@@ -80,6 +80,7 @@ flutter:
   assets:
     - assets/catalogo.json
     - assets/capas/
+    - assets/fichas/
   fonts:
     - family: Fraunces
       fonts:

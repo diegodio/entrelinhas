@@ -2323,6 +2323,54 @@ abstract class Textos {
   /// In pt, this message translates to:
   /// **'{n} exemplares'**
   String simplesExemplares(String n);
+
+  /// No description provided for @simplesOrientacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Orientação de Leitura'**
+  String get simplesOrientacao;
+
+  /// No description provided for @simplesSeloFaixa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faixa recomendada: {faixa}'**
+  String simplesSeloFaixa(String faixa);
+
+  /// No description provided for @simplesConteudoSensivel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo sensível'**
+  String get simplesConteudoSensivel;
+
+  /// No description provided for @simplesAlertas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alertas de conteúdo'**
+  String get simplesAlertas;
+
+  /// No description provided for @simplesPerfilLeitura.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil de leitura'**
+  String get simplesPerfilLeitura;
+
+  /// No description provided for @simplesRepertorio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda conhecer: {itens}'**
+  String simplesRepertorio(String itens);
+
+  /// No description provided for @simplesValorFormativo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor formativo'**
+  String get simplesValorFormativo;
+
+  /// No description provided for @simplesProcedencia.
+  ///
+  /// In pt, this message translates to:
+  /// **'{fonte} · confiança {pct}% · Rubrica Entrelinhas v{versao}'**
+  String simplesProcedencia(String fonte, String pct, String versao);
 }
 
 class _TextosDelegate extends LocalizationsDelegate<Textos> {

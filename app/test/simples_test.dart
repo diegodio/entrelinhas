@@ -7,6 +7,7 @@ import 'package:entrelinhas/simples/componentes.dart';
 import 'package:entrelinhas/simples/ean13.dart';
 import 'package:entrelinhas/simples/historico.dart';
 import 'package:entrelinhas/simples/servico_capas.dart';
+import 'package:entrelinhas/simples/tela_livro_simples.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,20 +52,29 @@ void main() {
     ServicoCapas.instancia = ServicoCapas(buscadores: const []);
   });
 
-  test('o catálogo do app tem 6 livros com ISBN válido e o Murdoku', () async {
+  test('o catálogo do app: ISBNs válidos, capas existentes e o Murdoku', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
-    expect(c.livros, hasLength(6));
+    expect(c.livros.length, greaterThanOrEqualTo(30));
     for (final l in c.livros) {
       expect(digitoVerificadorOk(l.isbn), isTrue, reason: l.isbn);
       expect(l.isbn, startsWith('978'));
       expect(l.titulo, isNotEmpty);
-      // Todo livro do catálogo tem capa, e o arquivo existe no app.
-      expect(l.capaUrl, 'assets/capas/${l.isbn}.jpg');
-      expect((await rootBundle.load(l.capaUrl!)).lengthInBytes, greaterThan(10000));
+      // Capa, quando há, aponta para um arquivo que existe no app.
+      if (l.capaUrl != null) {
+        expect(l.capaUrl, 'assets/capas/${l.isbn}.jpg');
+        expect((await rootBundle.load(l.capaUrl!)).lengthInBytes, greaterThan(10000));
+      }
     }
     expect(c.buscar('978-85-431-1153-7')?.titulo, startsWith('Murdoku'));
     expect(c.buscar('9788543111537')?.editora, 'Sextante');
+    expect(c.buscar('9788543111537')?.posicaoRanking, 20);
+    // Ranking: posições em ordem, sem ISBN repetido.
+    final ranking = c.livros.where((l) => l.posicaoRanking != null).toList();
+    expect(ranking.length, greaterThanOrEqualTo(30));
+    final posicoes = [for (final l in ranking) l.posicaoRanking!];
+    expect(posicoes, [...posicoes]..sort());
+    expect(c.livros.where((l) => l.capaUrl == null).length, lessThanOrEqualTo(2));
   });
 
   test('busca por título, autor e ISBN, sem acento', () {
@@ -362,6 +372,40 @@ void main() {
     await tester.tap(find.text('Histórico'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Hoje, 10:30'), findsOneWidget);
+  });
+
+  testWidgets('página mostra ranking, categoria e sinopse do catálogo', (tester) async {
+    const l = Livro(
+      isbn: '9780306406157',
+      titulo: 'Livro do Ranking',
+      categoria: 'Ficção',
+      posicaoRanking: 3,
+      vendidosRanking: 16939,
+      sinopse: 'Uma sinopse.',
+    );
+    final historico = Historico();
+    await tester.pumpWidget(
+      AppSimples(
+        catalogo: Catalogo(const [l]),
+        historico: historico,
+        abrirLeitor: (_) async => '9780306406157',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Escanear'));
+    await tester.pumpAndSettle();
+    expect(find.text('3º'), findsOneWidget);
+    expect(find.text('Entre os mais vendidos do mês'), findsOneWidget);
+    expect(find.textContaining('16.939 exemplares'), findsOneWidget);
+    expect(find.text('Ficção'), findsOneWidget);
+    expect(find.text('Uma sinopse.'), findsOneWidget);
+  });
+
+  test('formata milhar', () {
+    expect(formatarMilhar(16939), '16.939');
+    expect(formatarMilhar(1805), '1.805');
+    expect(formatarMilhar(512), '512');
+    expect(formatarMilhar(1234567), '1.234.567');
   });
 
   testWidgets('ISBN que ninguém conhece e "escanear outro"', (tester) async {

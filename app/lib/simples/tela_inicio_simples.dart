@@ -136,7 +136,11 @@ class _TelaInicioSimplesState extends State<TelaInicioSimples> {
             LinhaLivroSimples(
               livro: l,
               titulo: l.titulo,
-              apoio: [l.autor, l.editora].where((s) => s.isNotEmpty).join(' · '),
+              apoio: [
+                if (l.posicaoRanking != null) '${l.posicaoRanking}º mais vendido',
+                l.autor,
+                l.editora,
+              ].where((s) => s.isNotEmpty).join(' · '),
               aoTocar: () => widget.aoAbrir(l.isbn),
             ),
           const SizedBox(height: Espaco.l),

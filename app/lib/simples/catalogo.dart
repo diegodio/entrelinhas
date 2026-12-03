@@ -17,6 +17,9 @@ class Livro {
     this.sinopse = '',
     this.capaUrl,
     this.fonte = FonteLivro.catalogo,
+    this.categoria = '',
+    this.posicaoRanking,
+    this.vendidosRanking,
   });
 
   final String isbn;
@@ -27,6 +30,13 @@ class Livro {
   final String sinopse;
   final String? capaUrl;
   final FonteLivro fonte;
+
+  /// Categoria do ranking de mais vendidos (ex.: "Ficção").
+  final String categoria;
+
+  /// Posição e exemplares vendidos no ranking mensal do PublishNews, quando houver.
+  final int? posicaoRanking;
+  final int? vendidosRanking;
 
   Map<String, dynamic> toJson() => {
     'isbn': isbn,
@@ -63,7 +73,12 @@ class Catalogo {
           titulo: l['titulo'] as String,
           autor: l['autor'] as String? ?? '',
           editora: l['editora'] as String? ?? '',
+          ano: l['ano'] as String? ?? '',
+          sinopse: l['sinopse'] as String? ?? '',
           capaUrl: l['capa'] as String?,
+          categoria: l['categoria'] as String? ?? '',
+          posicaoRanking: l['posicao'] as int?,
+          vendidosRanking: l['vendidos'] as int?,
         ),
     ]);
   }
@@ -73,6 +88,7 @@ class Catalogo {
 
   final Map<String, Livro> _porIsbn;
 
+  /// Ordem do arquivo (o ranking primeiro).
   List<Livro> get livros => _porIsbn.values.toList();
   Livro? buscar(String isbn) => _porIsbn[isbn.replaceAll(RegExp(r'[\s-]'), '')];
 

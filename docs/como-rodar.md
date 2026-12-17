@@ -43,12 +43,18 @@ TEST_DATABASE_URL="postgresql+psycopg://postgres@localhost/entrelinhas_teste" .v
 O app abre direto no leitor: aponte a câmera para o código de barras e ele mostra o nome do
 livro. Não precisa de servidor.
 
-- **Banco de livros:** `app/assets/livros.json`, com 106 livros (31 do ranking mensal de mais
-  vendidos do PublishNews e 75 clássicos, leituras escolares e best-sellers). Cada livro tem
-  ISBN, título, autores, editora, ano, páginas, categoria, um resumo de uma frase escrito para
-  o Entrelinhas e, em 90 deles, a capa como texto: miniatura 120×180 em WebP, num data URI
-  base64 (cerca de 5 KB), com a cor média em `cor_capa`. O arquivo inteiro tem uns 520 KB.
-  Dados da BrasilAPI e da Open Library; capas do Buscapé, Google Books e Open Library.
+- **Banco de livros:** `app/assets/livros.json` (cerca de 35 KB), com 106 livros: 31 do
+  ranking mensal de mais vendidos do PublishNews e 75 clássicos, leituras escolares e
+  best-sellers. Cada livro tem ISBN, título, autores, editora, ano, páginas, categoria e um
+  resumo de uma frase escrito para o Entrelinhas. Dados da BrasilAPI e da Open Library.
+- **Capas não são armazenadas.** O app as busca na hora pelo ISBN (Google Books e Open
+  Library), mostra a miniatura sem alterar a arte e exibe o crédito da fonte com link para a
+  página do livro ("Capa e dados: Google Books" ou "Capa: Open Library"). Guarda no aparelho
+  só o endereço da capa encontrada, nunca a imagem. Sem capa em nenhuma fonte, desenha uma com
+  título e autor.
+- **Citações (quando houver):** trecho curto em bloco recuado, com título, autor, editora e
+  ano logo abaixo (Lei 9.610/98, art. 46). Hoje o app não exibe trechos: fichas e resumos são
+  paráfrases.
 - **Leitura:**
   - celular: ML Kit, ao vivo;
   - web: uma foto da prévia a cada ~0,9 s, lida em Dart (`app/lib/simples/ean13.dart`);
@@ -57,9 +63,8 @@ livro. Não precisa de servidor.
   (`brasilapi.com.br/api/isbn/v1/{isbn}`) e depois no **Google Books**
   (`googleapis.com/books/v1/volumes?q=isbn:{isbn}`). As duas são gratuitas, sem chave, e
   aceitam chamadas do navegador. O que vem delas fica guardado no aparelho.
-- **Capas**, nesta ordem: a do banco (texto base64), a da API que trouxe o livro, a que o app
-  procura para qualquer ISBN no Google Books e na BrasilAPI (guardada no aparelho), a da
-  **Open Library** pelo ISBN e, por fim, uma capa desenhada com o título.
+- **Capas**, nesta ordem: a da API que trouxe o livro, a que o app procura pelo ISBN no Google
+  Books e na BrasilAPI, a da **Open Library** pelo ISBN e, por fim, a capa desenhada.
 - **Chave do Google Books (recomendada):** sem chave, o Google Books usa uma cota anônima que
   costuma esgotar (resposta 429), e capas e livros que só ele conhece deixam de aparecer.
   Crie uma chave gratuita (Google Cloud → APIs e serviços → ative "Books API" →

@@ -25,11 +25,35 @@ Color corDaCapa(String isbn) {
 }
 
 /// Capa desenhada (sem imagem): bloco colorido com título e autor.
+/// De onde veio uma capa carregada da internet (para mostrar o crédito).
+enum FonteCapa { googleBooks, openLibrary, outra }
+
+FonteCapa fonteDaCapa(String url) {
+  final host = Uri.tryParse(url)?.host ?? '';
+  if (host.endsWith('books.google.com') || host.endsWith('googleusercontent.com')) {
+    return FonteCapa.googleBooks;
+  }
+  if (host.endsWith('openlibrary.org')) return FonteCapa.openLibrary;
+  return FonteCapa.outra;
+}
+
+/// Página do livro na fonte da capa, para o link do crédito.
+String? linkDaFonte(FonteCapa fonte, String isbn) => switch (fonte) {
+  FonteCapa.googleBooks => 'https://books.google.com/books?vid=ISBN$isbn',
+  FonteCapa.openLibrary => 'https://openlibrary.org/isbn/$isbn',
+  FonteCapa.outra => null,
+};
+
+/// Capa do livro. Nada é armazenado: a imagem vem na hora das APIs (pelo ISBN) e, sem
+/// capa em nenhuma fonte, o app desenha uma com título e autor.
 class CapaGerada extends StatelessWidget {
-  const CapaGerada({super.key, required this.livro, this.largura = 56});
+  const CapaGerada({super.key, required this.livro, this.largura = 56, this.aoCarregarCapa});
 
   final Livro? livro;
   final double largura;
+
+  /// Chamado com o endereço da imagem quando uma capa da internet aparece na tela.
+  final ValueChanged<String>? aoCarregarCapa;
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +168,7 @@ class CapaGerada extends StatelessWidget {
                     : null,
               ),
               clipBehavior: Clip.antiAlias,
-              child: _CapaEmCadeia(fontes: fontes, reserva: desenhada),
+              child: _CapaEmCadeia(fontes: fontes, reserva: desenhada, aoCarregar: aoCarregarCapa),
             ),
     );
   }
@@ -161,9 +185,10 @@ List<String> fontesDeCapa(Livro livro, {bool grande = false, String? encontrada}
 
 /// Tenta cada fonte até uma funcionar; se nenhuma funcionar, mostra [reserva].
 class _CapaEmCadeia extends StatefulWidget {
-  const _CapaEmCadeia({required this.fontes, required this.reserva});
+  const _CapaEmCadeia({required this.fontes, required this.reserva, this.aoCarregar});
   final List<String> fontes;
   final Widget reserva;
+  final ValueChanged<String>? aoCarregar;
 
   @override
   State<_CapaEmCadeia> createState() => _CapaEmCadeiaState();
@@ -215,7 +240,21 @@ class _CapaEmCadeiaState extends State<_CapaEmCadeia> {
       webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
       errorBuilder: erro,
       loadingBuilder: (_, filho, progresso) => progresso == null ? filho : widget.reserva,
+      frameBuilder: (_, filho, quadro, _) {
+        if (quadro != null) _avisar(url);
+        return filho;
+      },
     );
+  }
+
+  String? _avisado;
+
+  void _avisar(String url) {
+    if (_avisado == url || widget.aoCarregar == null) return;
+    _avisado = url;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.aoCarregar!(url);
+    });
   }
 }
 

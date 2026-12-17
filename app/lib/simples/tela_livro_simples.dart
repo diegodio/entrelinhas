@@ -2,6 +2,7 @@
 // principal fixa no rodapé. Busca o livro (catálogo, depois APIs) ao abrir.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/textos.dart';
 import '../nucleo/tema/tema.dart';
@@ -29,6 +30,15 @@ class TelaLivroSimples extends StatefulWidget {
 class _TelaLivroSimplesState extends State<TelaLivroSimples> {
   late Future<ResultadoBusca> _resultado = widget.busca.buscar(widget.isbn);
 
+  /// Endereço da capa que apareceu, para mostrar o crédito da fonte.
+  final _capaCarregada = ValueNotifier<String?>(null);
+
+  @override
+  void dispose() {
+    _capaCarregada.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Textos.of(context);
@@ -54,6 +64,7 @@ class _TelaLivroSimplesState extends State<TelaLivroSimples> {
           return _Conteudo(
             isbn: widget.isbn,
             resultado: r,
+            capaCarregada: _capaCarregada,
             aoTentarDeNovo: () {
               final novo = widget.busca.buscar(widget.isbn);
               setState(() {
@@ -80,10 +91,16 @@ class _TelaLivroSimplesState extends State<TelaLivroSimples> {
 }
 
 class _Conteudo extends StatelessWidget {
-  const _Conteudo({required this.isbn, required this.resultado, required this.aoTentarDeNovo});
+  const _Conteudo({
+    required this.isbn,
+    required this.resultado,
+    required this.capaCarregada,
+    required this.aoTentarDeNovo,
+  });
 
   final String isbn;
   final ResultadoBusca resultado;
+  final ValueNotifier<String?> capaCarregada;
   final VoidCallback aoTentarDeNovo;
 
   @override
@@ -111,7 +128,16 @@ class _Conteudo extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(Espaco.l, 0, Espaco.l, Espaco.l),
           child: Column(
             children: [
-              CapaGerada(livro: l, largura: 132),
+              CapaGerada(
+                livro: l,
+                largura: 132,
+                aoCarregarCapa: (url) => capaCarregada.value = url,
+              ),
+              ValueListenableBuilder<String?>(
+                valueListenable: capaCarregada,
+                builder: (context, url, _) =>
+                    url == null ? const SizedBox.shrink() : CreditoCapa(url: url, isbn: isbn),
+              ),
               const SizedBox(height: Espaco.m),
               Semantics(
                 header: true,
@@ -237,6 +263,35 @@ class _Ranking extends StatelessWidget {
 /// 16939 -> "16.939".
 String formatarMilhar(int n) =>
     n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
+
+/// Crédito da capa (exigido pelas fontes): nome da fonte com link para a página do livro.
+class CreditoCapa extends StatelessWidget {
+  const CreditoCapa({super.key, required this.url, required this.isbn});
+  final String url;
+  final String isbn;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Textos.of(context);
+    final fonte = fonteDaCapa(url);
+    final link = linkDaFonte(fonte, isbn);
+    final texto = switch (fonte) {
+      FonteCapa.googleBooks => t.simplesCreditoGoogle,
+      FonteCapa.openLibrary => t.simplesCreditoOpenLibrary,
+      FonteCapa.outra => null,
+    };
+    if (texto == null || link == null) return const SizedBox.shrink();
+    return TextButton(
+      onPressed: () => launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication),
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: Espaco.xs),
+        minimumSize: const Size(48, 32),
+        textStyle: context.estilos.legenda,
+      ),
+      child: Text(texto),
+    );
+  }
+}
 
 class _Etiqueta extends StatelessWidget {
   const _Etiqueta({required this.texto, required this.cor});

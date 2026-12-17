@@ -2371,6 +2371,18 @@ abstract class Textos {
   /// In pt, this message translates to:
   /// **'{fonte} · confiança {pct}% · Rubrica Entrelinhas v{versao}'**
   String simplesProcedencia(String fonte, String pct, String versao);
+
+  /// No description provided for @simplesCreditoGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capa e dados: Google Books'**
+  String get simplesCreditoGoogle;
+
+  /// No description provided for @simplesCreditoOpenLibrary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capa: Open Library'**
+  String get simplesCreditoOpenLibrary;
 }
 
 class _TextosDelegate extends LocalizationsDelegate<Textos> {

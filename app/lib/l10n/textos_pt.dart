@@ -1244,4 +1244,10 @@ class TextosPt extends Textos {
   String simplesProcedencia(String fonte, String pct, String versao) {
     return '$fonte · confiança $pct% · Rubrica Entrelinhas v$versao';
   }
+
+  @override
+  String get simplesCreditoGoogle => 'Capa e dados: Google Books';
+
+  @override
+  String get simplesCreditoOpenLibrary => 'Capa: Open Library';
 }

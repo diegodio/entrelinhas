@@ -197,6 +197,15 @@ class _CapaEmCadeiaState extends State<_CapaEmCadeia> {
     if (url.startsWith('assets/')) {
       return Image.asset(url, fit: BoxFit.cover, errorBuilder: erro);
     }
+    if (url.startsWith('data:')) {
+      // Capa guardada como texto no banco de livros.
+      return Image.memory(
+        UriData.parse(url).contentAsBytes(),
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        errorBuilder: erro,
+      );
+    }
     return Image.network(
       url,
       key: ValueKey(url),

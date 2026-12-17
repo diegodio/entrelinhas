@@ -54,18 +54,22 @@ void main() {
     ServicoCapas.instancia = ServicoCapas(buscadores: const []);
   });
 
-  test('o catálogo do app: ISBNs válidos, capas existentes e o Murdoku', () async {
+  test('o banco de livros: 100+, ISBNs válidos, capas como texto e o Murdoku', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
-    expect(c.livros.length, greaterThanOrEqualTo(30));
+    final c = Catalogo.deJson(await rootBundle.loadString('assets/livros.json'));
+    expect(c.livros.length, greaterThanOrEqualTo(100));
+    expect(c.livros.map((l) => l.isbn).toSet().length, c.livros.length);
     for (final l in c.livros) {
       expect(digitoVerificadorOk(l.isbn), isTrue, reason: l.isbn);
       expect(l.isbn, startsWith('978'));
       expect(l.titulo, isNotEmpty);
-      // Capa, quando há, aponta para um arquivo que existe no app.
+      expect(l.autor, isNotEmpty, reason: l.isbn);
+      expect(l.sinopse, isNotEmpty, reason: l.isbn);
+      // Capa, quando há, é uma miniatura WebP guardada como texto (data URI base64).
       if (l.capaUrl != null) {
-        expect(l.capaUrl, 'assets/capas/${l.isbn}.jpg');
-        expect((await rootBundle.load(l.capaUrl!)).lengthInBytes, greaterThan(10000));
+        expect(l.capaUrl, startsWith('data:image/webp;base64,'));
+        final bytes = UriData.parse(l.capaUrl!).contentAsBytes();
+        expect(bytes.length, inInclusiveRange(1000, 20000), reason: l.isbn);
       }
     }
     expect(c.buscar('978-85-431-1153-7')?.titulo, startsWith('Murdoku'));
@@ -76,7 +80,7 @@ void main() {
     expect(ranking.length, greaterThanOrEqualTo(30));
     final posicoes = [for (final l in ranking) l.posicaoRanking!];
     expect(posicoes, [...posicoes]..sort());
-    expect(c.livros.where((l) => l.capaUrl == null).length, lessThanOrEqualTo(2));
+    expect(c.livros.where((l) => l.capaUrl != null).length, greaterThanOrEqualTo(85));
   });
 
   test('busca por título, autor e ISBN, sem acento', () {
@@ -223,10 +227,9 @@ void main() {
     expect(fontesDeCapa(semCapa, grande: true), [
       'https://covers.openlibrary.org/b/isbn/9780306406157-L.jpg?default=false',
     ]);
-    // A capa do Murdoku (foto enviada pelo usuário) existe no app.
-    final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
-    final capa = c.buscar('9788543111537')!.capaUrl!;
-    expect((await rootBundle.load(capa)).lengthInBytes, greaterThan(10000));
+    // A capa do Murdoku vem do banco, como texto.
+    final c = Catalogo.deJson(await rootBundle.loadString('assets/livros.json'));
+    expect(c.buscar('9788543111537')!.capaUrl, startsWith('data:image/webp;base64,'));
   });
 
   group('capas', () {
@@ -405,7 +408,7 @@ void main() {
 
   test('ficha de A cabeça do santo: faixa calculada, eixos e sem termo proibido', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    final c = Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
+    final c = Catalogo.deJson(await rootBundle.loadString('assets/livros.json'));
     final livro = c.buscar('9788535923698')!;
     expect(livro.fichaUrl, 'assets/fichas/9788535923698.json');
     final bruto = await rootBundle.loadString(livro.fichaUrl!);
@@ -432,7 +435,7 @@ void main() {
   testWidgets('página mostra a Orientação de Leitura quando o livro tem ficha', (tester) async {
     // Leitura de assets é E/S real: fora do relógio simulado do teste.
     final c = (await tester.runAsync(
-      () async => Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json')),
+      () async => Catalogo.deJson(await rootBundle.loadString('assets/livros.json')),
     ))!;
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;

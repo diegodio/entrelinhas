@@ -78,8 +78,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/catalogo.json
-    - assets/capas/
+    - assets/livros.json
     - assets/fichas/
   fonts:
     - family: Fraunces

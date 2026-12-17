@@ -1,4 +1,4 @@
-// Catálogo fixo do modo simples (assets/catalogo.json): ISBN -> título e autor.
+// Banco de livros do modo simples (assets/livros.json): ISBN -> dados, resumo e capa.
 
 import 'dart:convert';
 
@@ -75,21 +75,29 @@ class Catalogo {
         Livro(
           isbn: (l['isbn'] as String).replaceAll(RegExp(r'[\s-]'), ''),
           titulo: l['titulo'] as String,
-          autor: l['autor'] as String? ?? '',
+          autor: _autores(l),
           editora: l['editora'] as String? ?? '',
-          ano: l['ano'] as String? ?? '',
-          sinopse: l['sinopse'] as String? ?? '',
+          ano: l['ano']?.toString() ?? '',
+          sinopse: (l['resumo'] ?? l['sinopse']) as String? ?? '',
           capaUrl: l['capa'] as String?,
           categoria: l['categoria'] as String? ?? '',
-          posicaoRanking: l['posicao'] as int?,
-          vendidosRanking: l['vendidos'] as int?,
+          posicaoRanking: (l['posicao_ranking'] ?? l['posicao']) as int?,
+          vendidosRanking: (l['vendidos_ranking'] ?? l['vendidos']) as int?,
           fichaUrl: l['ficha'] as String?,
         ),
     ]);
   }
 
+  /// Banco de livros do app (assets/livros.json). Capas vêm dentro dele, como texto
+  /// (data URI com a miniatura WebP em base64).
   static Future<Catalogo> carregar() async =>
-      Catalogo.deJson(await rootBundle.loadString('assets/catalogo.json'));
+      Catalogo.deJson(await rootBundle.loadString('assets/livros.json'));
+
+  static String _autores(Map<String, dynamic> l) {
+    final lista = l['autores'];
+    if (lista is List) return lista.cast<String>().join(', ');
+    return l['autor'] as String? ?? '';
+  }
 
   final Map<String, Livro> _porIsbn;
 

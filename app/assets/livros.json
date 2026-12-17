@@ -1,0 +1,1204 @@
+{
+ "versao": 1,
+ "atualizado_em": "2026-12-17",
+ "observacao": "Banco de livros do modo simples: só dados, sem imagens. Dados: BrasilAPI (ISBN, editora, ano, páginas), Open Library (ISBNs de edições brasileiras) e ranking mensal do PublishNews (posição e exemplares). Resumos de uma frase escritos para o Entrelinhas. Capas NÃO são armazenadas: o app as busca na hora pelo ISBN (Google Books, Open Library), mostra o crédito da fonte com link e, sem capa, desenha uma com título e autor. Fichas de Orientação de Leitura em assets/fichas/<isbn>.json.",
+ "livros": [
+  {
+   "isbn": "9786559818273",
+   "titulo": "Corte de harmonias partidas (Vol. 6 Corte de espinhos e rosas)",
+   "autores": [
+    "Sarah J. Maas"
+   ],
+   "editora": "Galera",
+   "categoria": "Ficção",
+   "resumo": "Sexto volume da série Corte de espinhos e rosas: uma nova ameaça desperta em Prythian e põe à prova alianças e romances construídos nos livros anteriores.",
+   "posicao_ranking": 1,
+   "vendidos_ranking": 35593
+  },
+  {
+   "isbn": "9788535923698",
+   "titulo": "A cabeça do santo",
+   "autores": [
+    "Socorro Acioli"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "Jovem vai ao sertão do Ceará cumprir o último pedido da mãe e passa a ouvir, dentro da cabeça oca de uma estátua de santo, as preces de mulheres por amor.",
+   "posicao_ranking": 2,
+   "vendidos_ranking": 22941,
+   "ficha": "assets/fichas/9788535923698.json"
+  },
+  {
+   "isbn": "9788501927934",
+   "titulo": "Jesus: O homem que dividiu o tempo",
+   "autores": [
+    "Leandro Karnal"
+   ],
+   "editora": "Record",
+   "ano": 2026,
+   "paginas": 123,
+   "categoria": "Não Ficção Trade",
+   "resumo": "Leandro Karnal investiga como um pregador judeu da periferia do Império Romano se tornou a figura que reorganizou o calendário, a moral e o imaginário do Ocidente.",
+   "posicao_ranking": 3,
+   "vendidos_ranking": 16939
+  },
+  {
+   "isbn": "9788551009833",
+   "titulo": "O massacre da família Hope",
+   "autores": [
+    "Riley Sager"
+   ],
+   "editora": "Intrínseca",
+   "ano": 2024,
+   "paginas": 400,
+   "categoria": "Ficção",
+   "resumo": "Décadas depois do assassinato de uma família rica no Maine, a cuidadora da única sobrevivente começa a ouvir dela uma versão diferente da história oficial.",
+   "posicao_ranking": 4,
+   "vendidos_ranking": 16709
+  },
+  {
+   "isbn": "9786551990571",
+   "titulo": "Elo Monsters Evolution Books",
+   "autores": [
+    "Enaldinho"
+   ],
+   "editora": "Pixel",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Livro-álbum infantil ligado ao universo Elo Monsters, criado em parceria com o influenciador Enaldinho.",
+   "posicao_ranking": 5,
+   "vendidos_ranking": 15204
+  },
+  {
+   "isbn": "9788542243161",
+   "titulo": "Eu duvido você terminar este livro",
+   "autores": [
+    "Giuliana Mafra"
+   ],
+   "editora": "Outro Planeta",
+   "ano": 2026,
+   "paginas": 128,
+   "categoria": "Não Ficção Trade",
+   "resumo": "Livro interativo que desafia o leitor, página a página, a seguir instruções e brincadeiras até o fim.",
+   "posicao_ranking": 6,
+   "vendidos_ranking": 15026
+  },
+  {
+   "isbn": "9788551018514",
+   "titulo": "Confiando em nós dois",
+   "autores": [
+    "Lynn Painter"
+   ],
+   "editora": "Intrínseca",
+   "ano": 2026,
+   "paginas": 432,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Comédia romântica juvenil em que uma herança inesperada aproxima dois vizinhos de mundos diferentes, enquanto um segredo ameaça tudo.",
+   "posicao_ranking": 7,
+   "vendidos_ranking": 14022
+  },
+  {
+   "isbn": "9788501117847",
+   "titulo": "Verity",
+   "autores": [
+    "Colleen Hoover"
+   ],
+   "editora": "Galera",
+   "ano": 2023,
+   "paginas": 320,
+   "resumo": "Escritora contratada para terminar a série de uma autora famosa encontra na casa dela um manuscrito perturbador que muda o que sabia sobre a família.",
+   "posicao_ranking": 8,
+   "vendidos_ranking": 13344
+  },
+  {
+   "isbn": "9786555607284",
+   "titulo": "Melhor do que nos filmes",
+   "autores": [
+    "Lynn Painter"
+   ],
+   "editora": "Intrínseca",
+   "ano": 2023,
+   "paginas": 352,
+   "resumo": "Adolescente que sonha com um romance de cinema arma um plano com o vizinho para conquistar outro garoto, e o plano sai do controle.",
+   "posicao_ranking": 9,
+   "vendidos_ranking": 13156
+  },
+  {
+   "isbn": "9788501926944",
+   "titulo": "Quando",
+   "autores": [
+    "Carla Madeira"
+   ],
+   "editora": "Record",
+   "ano": 2026,
+   "paginas": 123,
+   "categoria": "Ficção",
+   "resumo": "Romance de Carla Madeira que acompanha mães e filhas no Brasil dos anos 1980, entre culpa, amor e violência.",
+   "posicao_ranking": 10,
+   "vendidos_ranking": 12451
+  },
+  {
+   "isbn": "9788501923288",
+   "titulo": "Nunca minta",
+   "autores": [
+    "Freida McFadden"
+   ],
+   "editora": "Record",
+   "ano": 2025,
+   "paginas": 280,
+   "categoria": "Ficção",
+   "resumo": "Casal fica preso por uma nevasca na casa de uma psiquiatra desaparecida e encontra gravações das sessões dela, que revelam segredos perigosos.",
+   "posicao_ranking": 11,
+   "vendidos_ranking": 11791
+  },
+  {
+   "isbn": "9786555111101",
+   "titulo": "A psicologia financeira: lições atemporais sobre fortuna, ganância e felicidade",
+   "autores": [
+    "Morgan Housel"
+   ],
+   "editora": "Harper Business",
+   "ano": 2021,
+   "paginas": 304,
+   "resumo": "Ensaios curtos sobre como comportamento, emoções e histórias pessoais pesam mais do que a inteligência nas decisões sobre dinheiro.",
+   "posicao_ranking": 13,
+   "vendidos_ranking": 10013
+  },
+  {
+   "isbn": "9788535947908",
+   "titulo": "A estranha na cama",
+   "autores": [
+    "Raphael Montes"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2026,
+   "paginas": 320,
+   "categoria": "Ficção",
+   "resumo": "Um casal convida uma desconhecida para uma noite a três e o encontro se transforma num thriller de suspense e reviravoltas.",
+   "posicao_ranking": 14,
+   "vendidos_ranking": 9494
+  },
+  {
+   "isbn": "9786555327076",
+   "titulo": "Bons tempos: Yesteryear",
+   "autores": [
+    "Caro Claire Burke"
+   ],
+   "editora": "Rocco",
+   "ano": 2026,
+   "paginas": 340,
+   "categoria": "Ficção",
+   "resumo": "Uma mulher de vida aparentemente perfeita acorda num lugar que imita o passado e precisa entender o que aconteceu.",
+   "posicao_ranking": 15,
+   "vendidos_ranking": 9132
+  },
+  {
+   "isbn": "9786555320350",
+   "titulo": "A hora da estrela: Edição comemorativa",
+   "autores": [
+    "Clarice Lispector"
+   ],
+   "editora": "Rocco",
+   "ano": 2020,
+   "paginas": 90,
+   "resumo": "Edição comemorativa do último romance de Clarice Lispector, sobre Macabéa, jovem nordestina que tenta existir no Rio de Janeiro.",
+   "posicao_ranking": 16,
+   "vendidos_ranking": 7668
+  },
+  {
+   "isbn": "9788501116437",
+   "titulo": "A paciente silenciosa",
+   "autores": [
+    "Alex Michaelides"
+   ],
+   "editora": "Record",
+   "resumo": "Depois de matar o marido, uma pintora deixa de falar, e um psicoterapeuta obcecado tenta descobrir o motivo.",
+   "posicao_ranking": 17,
+   "vendidos_ranking": 7550
+  },
+  {
+   "isbn": "9786555325201",
+   "titulo": "Amanhecer na colheita",
+   "autores": [
+    "Suzanne Collins"
+   ],
+   "editora": "Rocco",
+   "ano": 2025,
+   "paginas": 348,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Prelúdio de Jogos Vorazes que acompanha Haymitch Abernathy, sorteado para a edição comemorativa dos Jogos no Distrito 12.",
+   "posicao_ranking": 18,
+   "vendidos_ranking": 6530
+  },
+  {
+   "isbn": "9786555871784",
+   "titulo": "Tudo é rio",
+   "autores": [
+    "Carla Madeira"
+   ],
+   "editora": "Record",
+   "resumo": "Estreia de Carla Madeira: o casamento de Dalva e Venâncio é transformado por uma perda trágica causada pelo ciúme.",
+   "posicao_ranking": 19,
+   "vendidos_ranking": 6217
+  },
+  {
+   "isbn": "9788543111537",
+   "titulo": "Murdoku: 80 mistérios para resolver usando a lógica",
+   "autores": [
+    "Manuel Garand"
+   ],
+   "editora": "Sextante",
+   "ano": 2025,
+   "paginas": 208,
+   "categoria": "Não Ficção Trade",
+   "resumo": "Oitenta enigmas de assassinato que combinam a lógica do sudoku com cenas de crime ilustradas, em dificuldade crescente.",
+   "posicao_ranking": 20,
+   "vendidos_ranking": 5841
+  },
+  {
+   "isbn": "9786558380542",
+   "titulo": "A Biblioteca da Meia-Noite",
+   "autores": [
+    "Matt Haig"
+   ],
+   "editora": "Bertrand Brasil",
+   "ano": 2021,
+   "paginas": 308,
+   "resumo": "Entre a vida e a morte, Nora encontra uma biblioteca em que cada livro é uma versão da vida que ela poderia ter vivido.",
+   "posicao_ranking": 21,
+   "vendidos_ranking": 5508
+  },
+  {
+   "isbn": "9788542243147",
+   "titulo": "Amar é inadiável",
+   "autores": [
+    "Socorro Acioli"
+   ],
+   "editora": "Planeta",
+   "ano": 2026,
+   "paginas": 224,
+   "resumo": "Coletânea de crônicas de Socorro Acioli sobre afetos, memória e pequenos acontecimentos do cotidiano.",
+   "posicao_ranking": 23,
+   "vendidos_ranking": 4069
+  },
+  {
+   "isbn": "9786560001770",
+   "titulo": "Os imortais",
+   "autores": [
+    "Paulliny Tort"
+   ],
+   "editora": "Fósforo Editora",
+   "ano": 2026,
+   "paginas": 232,
+   "resumo": "Romance ambientado na pré-história que imagina um mundo anterior à linguagem como a conhecemos.",
+   "posicao_ranking": 24,
+   "vendidos_ranking": 3089
+  },
+  {
+   "isbn": "9786559215706",
+   "titulo": "Oração para desaparecer",
+   "autores": [
+    "Socorro Acioli"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2023,
+   "paginas": 208,
+   "categoria": "Ficção",
+   "resumo": "Uma mulher sem memória reconstrói a vida num lugar desconhecido, enquanto histórias dos dois lados do Atlântico se cruzam.",
+   "posicao_ranking": 25,
+   "vendidos_ranking": 2878
+  },
+  {
+   "isbn": "9788551014158",
+   "titulo": "Não é como nos filmes",
+   "autores": [
+    "Lynn Painter"
+   ],
+   "editora": "Intrínseca",
+   "ano": 2024,
+   "paginas": 416,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Continuação de Melhor do que nos filmes: anos depois do término, Wes e Liz se reencontram na universidade.",
+   "posicao_ranking": 26,
+   "vendidos_ranking": 2862
+  },
+  {
+   "isbn": "9786556020884",
+   "titulo": "Canção para ninar menino grande",
+   "autores": [
+    "Conceição Evaristo"
+   ],
+   "editora": "Pallas",
+   "ano": 2022,
+   "paginas": 136,
+   "categoria": "Ficção",
+   "resumo": "Conceição Evaristo constrói, a partir de Fio Jasmim, um retrato das masculinidades negras e de seus efeitos nas relações.",
+   "posicao_ranking": 27,
+   "vendidos_ranking": 2527
+  },
+  {
+   "isbn": "9786550971298",
+   "titulo": "Vidas Secas",
+   "autores": [
+    "Graciliano Ramos"
+   ],
+   "editora": "Principis",
+   "ano": 2023,
+   "paginas": 96,
+   "categoria": "Ficção",
+   "resumo": "Uma família de retirantes atravessa o sertão nordestino fugindo da seca, num dos clássicos do modernismo brasileiro.",
+   "posicao_ranking": 28,
+   "vendidos_ranking": 2518
+  },
+  {
+   "isbn": "9788546908196",
+   "titulo": "Banho de sol: Os 580 dias de Lula na prisão",
+   "autores": [
+    "Jorge Chastalo Filho"
+   ],
+   "editora": "WMF Martins Fontes",
+   "ano": 2026,
+   "paginas": 496,
+   "categoria": "Não Ficção Trade",
+   "resumo": "O agente da Polícia Federal que mais conviveu com Lula na prisão relata os 580 dias que passou ao lado dele.",
+   "posicao_ranking": 29,
+   "vendidos_ranking": 2517
+  },
+  {
+   "isbn": "9788501071750",
+   "titulo": "Um defeito de cor",
+   "autores": [
+    "Ana Maria Gonçalves"
+   ],
+   "editora": "Record",
+   "categoria": "Ficção",
+   "resumo": "Saga de uma africana escravizada que atravessa o século XIX no Brasil em busca do filho perdido.",
+   "posicao_ranking": 30,
+   "vendidos_ranking": 2505
+  },
+  {
+   "isbn": "9786559801367",
+   "titulo": "O Pequeno Príncipe – Edição de luxo",
+   "autores": [
+    "Antoine de Saint-Exupéry"
+   ],
+   "editora": "HarperKids",
+   "ano": 2024,
+   "paginas": 96,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Edição de luxo do clássico sobre o piloto perdido no deserto e o pequeno príncipe que viaja entre planetas.",
+   "posicao_ranking": 31,
+   "vendidos_ranking": 2114
+  },
+  {
+   "isbn": "9786555520804",
+   "titulo": "Crime e castigo",
+   "autores": [
+    "Fiódor Dostoiévski"
+   ],
+   "editora": "Principis",
+   "categoria": "Ficção",
+   "resumo": "Estudante pobre em São Petersburgo comete um assassinato que julga justificável e passa a viver o peso da culpa.",
+   "posicao_ranking": 32,
+   "vendidos_ranking": 1805
+  },
+  {
+   "isbn": "9786555528947",
+   "titulo": "A morte de Ivan Ilitch",
+   "autores": [
+    "Liev Tolstói"
+   ],
+   "editora": "Principis",
+   "ano": 2023,
+   "paginas": 80,
+   "categoria": "Ficção",
+   "resumo": "Um juiz russo bem-sucedido enfrenta uma doença e, diante da morte, revê o sentido da vida que levou.",
+   "posicao_ranking": 33
+  },
+  {
+   "isbn": "9788535914849",
+   "titulo": "1984",
+   "autores": [
+    "George Orwell"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2009,
+   "paginas": 416,
+   "categoria": "Ficção",
+   "resumo": "Num Estado totalitário que vigia tudo, Winston Smith ousa pensar por conta própria e se rebelar."
+  },
+  {
+   "isbn": "9788589020039",
+   "titulo": "A bolsa amarela",
+   "autores": [
+    "Lygia Bojunga"
+   ],
+   "editora": "CASA LYGIA BOJUNGA",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Raquel esconde numa bolsa amarela três grandes vontades: crescer, ser garoto e escrever."
+  },
+  {
+   "isbn": "9788580572261",
+   "titulo": "A culpa é das estrelas",
+   "autores": [
+    "John Green"
+   ],
+   "editora": "Intrínseca",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Dois adolescentes com câncer se conhecem num grupo de apoio e vivem uma história de amor e humor."
+  },
+  {
+   "isbn": "9788516095765",
+   "titulo": "A droga da obediência",
+   "autores": [
+    "Pedro Bandeira"
+   ],
+   "editora": "Moderna",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Os Karas, um grupo de estudantes, investigam o sumiço de colegas e descobrem uma droga que controla a vontade."
+  },
+  {
+   "isbn": "9788501104656",
+   "titulo": "A garota no trem",
+   "autores": [
+    "Paula Hawkins"
+   ],
+   "editora": "Editora Record",
+   "categoria": "Ficção",
+   "resumo": "Uma mulher que observa a mesma casa todos os dias pela janela do trem se envolve no desaparecimento de uma moradora."
+  },
+  {
+   "isbn": "9788580570182",
+   "titulo": "A menina que roubava livros",
+   "autores": [
+    "Markus Zusak"
+   ],
+   "editora": "Intrínseca",
+   "categoria": "Ficção",
+   "resumo": "Narrada pela Morte, a história de uma menina que rouba livros na Alemanha nazista e encontra neles abrigo."
+  },
+  {
+   "isbn": "9788571646858",
+   "titulo": "A metamorfose",
+   "autores": [
+    "Franz Kafka"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "Gregor Samsa acorda transformado num inseto monstruoso e vê a família se afastar dele."
+  },
+  {
+   "isbn": "9788535931419",
+   "titulo": "A revolução dos bichos",
+   "autores": [
+    "George Orwell"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2018,
+   "paginas": 176,
+   "categoria": "Ficção",
+   "resumo": "Animais expulsam o dono da fazenda para viver em igualdade, mas os porcos logo assumem o poder, numa fábula política."
+  },
+  {
+   "isbn": "9788525033222",
+   "titulo": "Admirável mundo novo",
+   "autores": [
+    "Aldous Huxley"
+   ],
+   "editora": "Editora Globo",
+   "categoria": "Ficção",
+   "resumo": "Sociedade futurista controla as pessoas pelo prazer e pelo condicionamento, até que um forasteiro questiona esse mundo."
+  },
+  {
+   "isbn": "9788574067810",
+   "titulo": "Alice no país das maravilhas",
+   "autores": [
+    "Lewis Carroll"
+   ],
+   "editora": "Companhia das Letrinhas",
+   "ano": 2017,
+   "paginas": 168,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Alice segue um coelho branco e cai num mundo de lógica absurda e personagens estranhos."
+  },
+  {
+   "isbn": "9788502218482",
+   "titulo": "Ansiedade: como enfrentar o mal do século",
+   "autores": [
+    "Augusto Cury"
+   ],
+   "editora": "Editora Saraiva",
+   "categoria": "Não ficção",
+   "resumo": "Augusto Cury discute a ansiedade e o pensamento acelerado e propõe formas de lidar com eles."
+  },
+  {
+   "isbn": "9788533622104",
+   "titulo": "As crônicas de Nárnia",
+   "autores": [
+    "C. S. Lewis"
+   ],
+   "editora": "MARTINS FONTES",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Volume único com as sete histórias do mundo mágico de Nárnia, onde crianças vivem aventuras ao lado do leão Aslan."
+  },
+  {
+   "isbn": "9788501005304",
+   "titulo": "Capitães da areia",
+   "autores": [
+    "Jorge Amado"
+   ],
+   "editora": "Editora Record",
+   "categoria": "Ficção",
+   "resumo": "Um grupo de meninos de rua vive de pequenos furtos em Salvador, entre a dureza da cidade e a amizade."
+  },
+  {
+   "isbn": "9788501012074",
+   "titulo": "Cem anos de solidão",
+   "autores": [
+    "Gabriel García Márquez"
+   ],
+   "editora": "Editora Record",
+   "ano": 1977,
+   "paginas": 448,
+   "categoria": "Ficção",
+   "resumo": "Sete gerações da família Buendía vivem em Macondo, num marco do realismo mágico."
+  },
+  {
+   "isbn": "9788504018028",
+   "titulo": "Como fazer amigos e influenciar pessoas",
+   "autores": [
+    "Dale Carnegie"
+   ],
+   "editora": "Companhia Editora Nacional",
+   "categoria": "Não ficção",
+   "resumo": "Clássico de 1936 com conselhos práticos de comunicação, convivência e liderança."
+  },
+  {
+   "isbn": "9788562500763",
+   "titulo": "Coraline",
+   "autores": [
+    "Neil Gaiman"
+   ],
+   "editora": "Rocco Pequenos Leitores",
+   "ano": 2014,
+   "paginas": 32,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Uma menina encontra uma porta para um mundo parecido com o seu, onde uma Outra Mãe quer mantê-la para sempre."
+  },
+  {
+   "isbn": "9788501107114",
+   "titulo": "Corte de espinhos e rosas",
+   "autores": [
+    "Sarah J. Maas"
+   ],
+   "editora": "Editora Record",
+   "categoria": "Ficção",
+   "resumo": "Uma caçadora mata um lobo e é levada ao mundo encantado dos feéricos, onde encontra perigo e romance."
+  },
+  {
+   "isbn": "9788576831303",
+   "titulo": "Diário de um Banana 1",
+   "autores": [
+    "Jeff Kinney"
+   ],
+   "editora": "V&R Editoras",
+   "ano": 2008,
+   "resumo": "Diário ilustrado e bem-humorado de Greg Heffley sobre as trapalhadas do começo da escola."
+  },
+  {
+   "isbn": "9788595083271",
+   "titulo": "Do mil ao milhão",
+   "autores": [
+    "Thiago Nigro"
+   ],
+   "editora": "HarperCollins Brasil",
+   "categoria": "Não ficção",
+   "resumo": "Guia de finanças pessoais sobre poupar, investir e organizar o dinheiro, escrito por um educador financeiro brasileiro."
+  },
+  {
+   "isbn": "9788535900132",
+   "titulo": "Dois irmãos",
+   "autores": [
+    "Milton Hatoum"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "A rivalidade entre os gêmeos Yaqub e Omar marca uma família de origem libanesa em Manaus."
+  },
+  {
+   "isbn": "9788534919661",
+   "titulo": "Dom Casmurro",
+   "autores": [
+    "Machado de Assis"
+   ],
+   "editora": "Paulus Editora",
+   "categoria": "Ficção",
+   "resumo": "Bentinho, já velho, narra o amor por Capitu e a suspeita de traição que marcou sua vida."
+  },
+  {
+   "isbn": "9788566636239",
+   "titulo": "Drácula",
+   "autores": [
+    "Bram Stoker"
+   ],
+   "editora": "Darkside Books",
+   "categoria": "Ficção",
+   "resumo": "Contada por cartas e diários, a luta de um grupo contra o conde vampiro que chega à Inglaterra."
+  },
+  {
+   "isbn": "9788543801216",
+   "titulo": "Ensaio sobre a cegueira",
+   "autores": [
+    "José Saramago"
+   ],
+   "editora": "Companhia Digital",
+   "categoria": "Ficção",
+   "resumo": "Uma epidemia de cegueira branca leva uma cidade ao colapso e expõe o melhor e o pior das pessoas."
+  },
+  {
+   "isbn": "9788565765626",
+   "titulo": "Eu sou Malala",
+   "autores": [
+    "Malala Yousafzai"
+   ],
+   "editora": "Seguinte",
+   "categoria": "Não ficção",
+   "resumo": "Memórias da jovem paquistanesa que defendeu o direito das meninas à educação e sobreviveu a um atentado."
+  },
+  {
+   "isbn": "9788580573015",
+   "titulo": "Extraordinário",
+   "autores": [
+    "R. J. Palacio"
+   ],
+   "editora": "Intrínseca",
+   "resumo": "Garoto com uma diferença facial vai à escola pela primeira vez e enfrenta, com a família e os amigos, o desafio de ser aceito."
+  },
+  {
+   "isbn": "9788525052247",
+   "titulo": "Fahrenheit 451",
+   "autores": [
+    "Ray Bradbury"
+   ],
+   "editora": "Editora Globo",
+   "categoria": "Ficção",
+   "resumo": "Num futuro em que livros são proibidos, um bombeiro encarregado de queimá-los começa a questionar seu trabalho."
+  },
+  {
+   "isbn": "9788579803833",
+   "titulo": "Fala sério, mãe!",
+   "autores": [
+    "Thalita Rebouças"
+   ],
+   "editora": "Editora Rocco",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Mãe e filha contam, em capítulos alternados, as fases da relação entre as duas, com muito humor."
+  },
+  {
+   "isbn": "9788525406613",
+   "titulo": "Frankenstein",
+   "autores": [
+    "Mary Shelley"
+   ],
+   "editora": "Lpm Editores",
+   "categoria": "Ficção",
+   "resumo": "Um cientista dá vida a uma criatura feita de partes de corpos e a abandona, com consequências trágicas."
+  },
+  {
+   "isbn": "9788535931983",
+   "titulo": "Grande sertão: veredas",
+   "autores": [
+    "João Guimarães Rosa"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "O ex-jagunço Riobaldo relembra sua vida no sertão, a guerra entre bandos e o amor por Diadorim."
+  },
+  {
+   "isbn": "9788532530783",
+   "titulo": "Harry Potter e a Pedra Filosofal",
+   "autores": [
+    "J.K. Rowling"
+   ],
+   "editora": "Rocco",
+   "resumo": "Aos 11 anos, Harry descobre que é bruxo e entra na escola de Hogwarts, onde encontra amigos e um mistério."
+  },
+  {
+   "isbn": "9788550807560",
+   "titulo": "Hábitos atômicos",
+   "autores": [
+    "James Clear"
+   ],
+   "editora": "Alta Books",
+   "categoria": "Não ficção",
+   "resumo": "Método prático para criar bons hábitos e abandonar os ruins por meio de pequenas mudanças diárias."
+  },
+  {
+   "isbn": "9788582850336",
+   "titulo": "Iracema",
+   "autores": [
+    "José de Alencar"
+   ],
+   "editora": "Penguin-Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "Lenda romântica sobre o amor entre a indígena Iracema e o português Martim na formação do Ceará."
+  },
+  {
+   "isbn": "9788579800245",
+   "titulo": "Jogos vorazes",
+   "autores": [
+    "Suzanne Collins"
+   ],
+   "editora": "Editora Rocco",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Katniss se oferece no lugar da irmã para um reality show mortal organizado por um governo autoritário."
+  },
+  {
+   "isbn": "9788506083284",
+   "titulo": "Macunaíma",
+   "autores": [
+    "Mário de Andrade"
+   ],
+   "editora": "Editora Melhoramentos",
+   "categoria": "Ficção",
+   "resumo": "As aventuras do herói sem nenhum caráter, nascido na Amazônia, numa rapsódia modernista sobre o Brasil."
+  },
+  {
+   "isbn": "9788568014004",
+   "titulo": "Mais esperto que o diabo",
+   "autores": [
+    "Napoleon Hill"
+   ],
+   "editora": "Citadel Editora",
+   "ano": 2014,
+   "paginas": 208,
+   "categoria": "Não ficção",
+   "resumo": "Diálogo imaginário com o diabo, escrito nos anos 1930, sobre medo, hábitos e liberdade pessoal."
+  },
+  {
+   "isbn": "9788516071493",
+   "titulo": "Marcelo, marmelo, martelo",
+   "autores": [
+    "Ruth Rocha"
+   ],
+   "editora": "Moderna",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Histórias de crianças curiosas, como Marcelo, que inventa nomes novos para as coisas."
+  },
+  {
+   "isbn": "9788582850015",
+   "titulo": "Memórias póstumas de Brás Cubas",
+   "autores": [
+    "Machado de Assis"
+   ],
+   "editora": "Penguin-Companhia das Letras",
+   "categoria": "Ficção",
+   "resumo": "Um defunto narra a própria vida com ironia, expondo a sociedade carioca do século XIX."
+  },
+  {
+   "isbn": "9788506086896",
+   "titulo": "Meu pé de laranja lima",
+   "autores": [
+    "José Mauro de Vasconcelos"
+   ],
+   "editora": "Editora Melhoramentos",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Zezé, menino pobre e travesso, encontra consolo na amizade com um pé de laranja lima e com um adulto."
+  },
+  {
+   "isbn": "9788547000240",
+   "titulo": "Mindset",
+   "autores": [
+    "Carol S. Dweck"
+   ],
+   "editora": "Objetiva",
+   "ano": 2017,
+   "paginas": 312,
+   "categoria": "Não ficção",
+   "resumo": "Estudo sobre como acreditar que as habilidades podem ser desenvolvidas muda o modo como aprendemos e encaramos desafios."
+  },
+  {
+   "isbn": "9788556520203",
+   "titulo": "Morte e vida severina",
+   "autores": [
+    "João Cabral de Melo Neto"
+   ],
+   "editora": "Alfaguara",
+   "categoria": "Ficção",
+   "resumo": "Poema dramático em que um retirante atravessa o sertão rumo ao Recife e encontra a morte por todo o caminho."
+  },
+  {
+   "isbn": "9788532529787",
+   "titulo": "Mulheres que correm com os lobos",
+   "autores": [
+    "Clarissa Pinkola Estés"
+   ],
+   "editora": "Editora Rocco Ltda",
+   "ano": 2014,
+   "categoria": "Não ficção",
+   "resumo": "A partir de mitos e contos populares, uma psicanalista explora a força instintiva e criativa da mulher."
+  },
+  {
+   "isbn": "9788525433992",
+   "titulo": "Mulherzinhas",
+   "autores": [
+    "Louisa May Alcott"
+   ],
+   "editora": "Lpm Editores",
+   "categoria": "Ficção",
+   "resumo": "Quatro irmãs crescem durante a Guerra Civil americana, cada uma em busca do próprio caminho."
+  },
+  {
+   "isbn": "9788584390670",
+   "titulo": "O alquimista",
+   "autores": [
+    "Paulo Coelho"
+   ],
+   "editora": "Paralela",
+   "ano": 2017,
+   "categoria": "Ficção",
+   "resumo": "Um jovem pastor andaluz atravessa o deserto atrás de um tesouro e aprende a seguir seus sonhos."
+  },
+  {
+   "isbn": "9788587575012",
+   "titulo": "O apanhador no campo de centeio",
+   "autores": [
+    "J. D. Salinger"
+   ],
+   "editora": "EDAUTOR",
+   "categoria": "Ficção",
+   "resumo": "Holden Caulfield, adolescente expulso da escola, vaga por Nova York durante três dias."
+  },
+  {
+   "isbn": "9788535933390",
+   "titulo": "O avesso da pele",
+   "autores": [
+    "Jeferson Tenório"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2020,
+   "paginas": 192,
+   "categoria": "Ficção",
+   "resumo": "Um filho reconstrói a história do pai, professor negro morto numa abordagem policial, num romance sobre racismo."
+  },
+  {
+   "isbn": "9788532520661",
+   "titulo": "O conto da aia",
+   "autores": [
+    "Margaret Atwood"
+   ],
+   "editora": "Editora Rocco Ltda",
+   "categoria": "Ficção",
+   "resumo": "Num regime teocrático, mulheres férteis são forçadas a gerar filhos para a elite, e uma delas narra sua resistência."
+  },
+  {
+   "isbn": "9788578553227",
+   "titulo": "O cortiço",
+   "autores": [
+    "Aluísio Azevedo"
+   ],
+   "editora": "Giz Editorial",
+   "categoria": "Ficção",
+   "resumo": "A vida coletiva num cortiço do Rio de Janeiro do século XIX, num romance naturalista."
+  },
+  {
+   "isbn": "9788501044457",
+   "titulo": "O diário de Anne Frank",
+   "autores": [
+    "Anne Frank"
+   ],
+   "editora": "Editora Record",
+   "ano": 1995,
+   "paginas": 352,
+   "categoria": "Não ficção",
+   "resumo": "Diário de uma adolescente judia escondida com a família em Amsterdã durante a ocupação nazista."
+  },
+  {
+   "isbn": "9788533615540",
+   "titulo": "O hobbit",
+   "autores": [
+    "J. R. R. Tolkien"
+   ],
+   "editora": "Lafonte",
+   "categoria": "Ficção",
+   "resumo": "O hobbit Bilbo é arrastado por um mago e treze anões numa aventura para recuperar um tesouro guardado por um dragão."
+  },
+  {
+   "isbn": "9788595081536",
+   "titulo": "O homem mais rico da Babilônia",
+   "autores": [
+    "George S. Clason"
+   ],
+   "editora": "HarperCollins Brasil",
+   "categoria": "Não ficção",
+   "resumo": "Parábolas ambientadas na antiga Babilônia ensinam princípios simples de poupança e investimento."
+  },
+  {
+   "isbn": "9788598078694",
+   "titulo": "O ladrão de raios",
+   "autores": [
+    "Rick Riordan"
+   ],
+   "editora": "Intrínseca",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Percy descobre ser filho de Poseidon e parte numa missão para evitar uma guerra entre os deuses gregos."
+  },
+  {
+   "isbn": "9788506055106",
+   "titulo": "O Menino Maluquinho",
+   "autores": [
+    "Ziraldo"
+   ],
+   "editora": "Melhoramentos",
+   "resumo": "As travessuras de um menino alegre e cheio de imaginação, que usa uma panela na cabeça, no clássico de Ziraldo."
+  },
+  {
+   "isbn": "9788576849940",
+   "titulo": "O milagre da manhã",
+   "autores": [
+    "Hal Elrod"
+   ],
+   "editora": "Best Seller",
+   "categoria": "Não ficção",
+   "resumo": "Propõe uma rotina matinal de seis práticas para transformar a vida pessoal e profissional."
+  },
+  {
+   "isbn": "9788537815755",
+   "titulo": "O morro dos ventos uivantes",
+   "autores": [
+    "Emily Brontë"
+   ],
+   "editora": "Zahar",
+   "categoria": "Ficção",
+   "resumo": "O amor obsessivo entre Heathcliff e Catherine destrói duas famílias nos campos ingleses."
+  },
+  {
+   "isbn": "9788571644755",
+   "titulo": "O mundo de Sofia",
+   "autores": [
+    "Jostein Gaarder"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Uma garota recebe cartas misteriosas que a conduzem por uma história da filosofia."
+  },
+  {
+   "isbn": "9788595081512",
+   "titulo": "O Pequeno Príncipe",
+   "autores": [
+    "Antoine de Saint-Exupéry"
+   ],
+   "editora": "HarperCollins Brasil",
+   "resumo": "Um piloto caído no deserto conhece um pequeno príncipe vindo de outro planeta, numa fábula sobre amizade e o essencial."
+  },
+  {
+   "isbn": "9788578274733",
+   "titulo": "O pequeno vampiro",
+   "autores": [
+    "Angela Sommer-Bodenburg"
+   ],
+   "editora": "Editora WMF Martins Fontes",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Um garoto faz amizade com um pequeno vampiro e passa a viver aventuras noturnas."
+  },
+  {
+   "isbn": "9788539004119",
+   "titulo": "O poder do hábito",
+   "autores": [
+    "Charles Duhigg"
+   ],
+   "editora": "Objetiva",
+   "categoria": "Não ficção",
+   "resumo": "Reportagem sobre como os hábitos se formam no cérebro, nas empresas e na sociedade, e como podem ser mudados."
+  },
+  {
+   "isbn": "9788503008051",
+   "titulo": "O quinze",
+   "autores": [
+    "Rachel de Queiroz"
+   ],
+   "editora": "Editora José Olympio",
+   "categoria": "Ficção",
+   "resumo": "A seca de 1915 no Ceará vista pela professora Conceição e por uma família de retirantes."
+  },
+  {
+   "isbn": "9788503009492",
+   "titulo": "O sol é para todos",
+   "autores": [
+    "Harper Lee"
+   ],
+   "editora": "Editora José Olympio",
+   "categoria": "Ficção",
+   "resumo": "Pelos olhos da menina Scout, um advogado defende um homem negro injustamente acusado no sul dos EUA."
+  },
+  {
+   "isbn": "9788501110817",
+   "titulo": "O ódio que você semeia",
+   "autores": [
+    "Angie Thomas"
+   ],
+   "editora": "Editora Record",
+   "ano": 2017,
+   "paginas": 378,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Starr testemunha a morte do amigo por um policial e precisa decidir se vai falar, num romance sobre racismo."
+  },
+  {
+   "isbn": "9788563560155",
+   "titulo": "Orgulho e preconceito",
+   "autores": [
+    "Jane Austen"
+   ],
+   "editora": "Penguin-Companhia das Letras",
+   "ano": 2011,
+   "paginas": 576,
+   "categoria": "Ficção",
+   "resumo": "Elizabeth Bennet e o orgulhoso Sr. Darcy superam primeiras impressões numa Inglaterra de bailes e casamentos arranjados."
+  },
+  {
+   "isbn": "9788575422397",
+   "titulo": "Os segredos da mente milionária",
+   "autores": [
+    "T. Harv Eker"
+   ],
+   "editora": "Editora Sextante",
+   "categoria": "Não ficção",
+   "resumo": "Livro de autoajuda financeira sobre crenças e atitudes em relação ao dinheiro."
+  },
+  {
+   "isbn": "9788584391509",
+   "titulo": "Os sete maridos de Evelyn Hugo",
+   "autores": [
+    "Taylor Jenkins Reid"
+   ],
+   "editora": "Paralela",
+   "ano": 2019,
+   "paginas": 360,
+   "categoria": "Ficção",
+   "resumo": "Uma estrela de Hollywood já idosa conta a uma jornalista a verdade sobre seus sete casamentos e o grande amor da sua vida."
+  },
+  {
+   "isbn": "9788550801483",
+   "titulo": "Pai rico, pai pobre",
+   "autores": [
+    "Robert Kiyosaki"
+   ],
+   "editora": "Alta Books",
+   "categoria": "Não ficção",
+   "resumo": "O autor contrasta as lições de dinheiro de dois pais para defender educação financeira e investimento."
+  },
+  {
+   "isbn": "9788535932874",
+   "titulo": "Pequeno manual antirracista",
+   "autores": [
+    "Djamila Ribeiro"
+   ],
+   "editora": "Companhia das Letras",
+   "ano": 2019,
+   "paginas": 136,
+   "categoria": "Não ficção",
+   "resumo": "Onze capítulos curtos com reflexões e práticas para reconhecer e combater o racismo no cotidiano."
+  },
+  {
+   "isbn": "9788535911626",
+   "titulo": "Persépolis",
+   "autores": [
+    "Marjane Satrapi"
+   ],
+   "editora": "Companhia das Letras",
+   "categoria": "Não ficção",
+   "resumo": "Autobiografia em quadrinhos de uma menina que cresce no Irã durante a Revolução Islâmica e a guerra."
+  },
+  {
+   "isbn": "9788516050528",
+   "titulo": "Ponte para Terabítia",
+   "autores": [
+    "Katherine Paterson"
+   ],
+   "editora": "Moderna",
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Dois amigos criam um reino imaginário na floresta, numa história sobre amizade, imaginação e perda."
+  },
+  {
+   "isbn": "9788508171279",
+   "titulo": "Quarto de despejo",
+   "autores": [
+    "Carolina Maria de Jesus"
+   ],
+   "editora": "Ática",
+   "ano": 2014,
+   "paginas": 200,
+   "categoria": "Não ficção",
+   "resumo": "Diário de Carolina Maria de Jesus sobre a fome e o cotidiano na favela do Canindé, em São Paulo."
+  },
+  {
+   "isbn": "9788538090311",
+   "titulo": "Reinações de Narizinho",
+   "autores": [
+    "Monteiro Lobato"
+   ],
+   "editora": "Ciranda Cultural Editora e Distribuidora Ltda.",
+   "ano": 2019,
+   "paginas": 288,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "As aventuras de Narizinho, Pedrinho e Emília no Sítio do Picapau Amarelo, de Monteiro Lobato."
+  },
+  {
+   "isbn": "9788535933925",
+   "titulo": "Sapiens",
+   "autores": [
+    "Yuval Noah Harari"
+   ],
+   "editora": "Editora Record",
+   "categoria": "Não ficção",
+   "resumo": "Panorama da história da humanidade, das primeiras espécies humanas às revoluções agrícola, científica e econômica."
+  },
+  {
+   "isbn": "9786580309313",
+   "titulo": "Torto arado",
+   "autores": [
+    "Itamar Vieira Junior"
+   ],
+   "editora": "Todavia Editora",
+   "ano": 2019,
+   "paginas": 264,
+   "categoria": "Ficção",
+   "resumo": "Duas irmãs crescem numa fazenda do sertão baiano, marcadas por um acidente de infância e pela luta pela terra."
+  },
+  {
+   "isbn": "9788501401380",
+   "titulo": "Trono de vidro",
+   "autores": [
+    "Sarah J. Maas"
+   ],
+   "editora": "Editora Record",
+   "ano": 2013,
+   "paginas": 392,
+   "categoria": "Infantil e Juvenil",
+   "resumo": "Uma assassina tirada da prisão disputa um torneio para virar a campeã do rei, enquanto mortes misteriosas acontecem no castelo."
+  },
+  {
+   "isbn": "9788501112514",
+   "titulo": "É assim que acaba",
+   "autores": [
+    "Colleen Hoover"
+   ],
+   "editora": "Editora Record",
+   "ano": 2023,
+   "paginas": 368,
+   "categoria": "Ficção",
+   "resumo": "Lily se apaixona por um neurocirurgião e precisa enfrentar a violência que surge na relação, num romance sobre ciclos de abuso."
+  },
+  {
+   "isbn": "9786559811397",
+   "titulo": "É assim que começa",
+   "autores": [
+    "Colleen Hoover"
+   ],
+   "editora": "Editora Record",
+   "ano": 2023,
+   "paginas": 368,
+   "categoria": "Ficção",
+   "resumo": "Continuação de É assim que acaba: Lily e Atlas tentam construir um relacionamento enquanto lidam com o passado."
+  }
+ ]
+}

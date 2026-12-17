@@ -429,5 +429,7 @@
   "@simplesRepertorio": {"placeholders": {"itens": {"type": "String"}}},
   "simplesValorFormativo": "Valor formativo",
   "simplesProcedencia": "{fonte} · confiança {pct}% · Rubrica Entrelinhas v{versao}",
-  "@simplesProcedencia": {"placeholders": {"fonte": {"type": "String"}, "pct": {"type": "String"}, "versao": {"type": "String"}}}
+  "@simplesProcedencia": {"placeholders": {"fonte": {"type": "String"}, "pct": {"type": "String"}, "versao": {"type": "String"}}},
+  "simplesCreditoGoogle": "Capa e dados: Google Books",
+  "simplesCreditoOpenLibrary": "Capa: Open Library"
 }
